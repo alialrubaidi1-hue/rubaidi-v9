@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f3d5e" />
+  <title>الربيدي ديلوكس للألمنيوم — v9</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --ink: #0f2940;
+      --muted: #53687e;
+      --line: #d5dfeb;
+      --navy: #0f3d5e;
+      --gold: #c9971c;
+      --gold-soft: #fdf6e3;
+      --green: #147d64;
+      --danger: #d92d20;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0 0 88px 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: #fff; color: var(--navy); border: 2px solid var(--gold);
+      display: grid; place-items: center; font-weight: 900; font-size: 18px;
+    }
+    .brand h1 { margin: 0; font-size: 14.5px; line-height: 1.2; }
+    .brand small { color: #d6e6f2; font-size: 11px; display: block; }
+    .phone {
+      background: var(--gold); color: var(--ink); font-weight: 800;
+      font-size: 12px; padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 10px; display: grid; gap: 10px; }
+    .presets { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .preset {
+      background: #fff; color: var(--ink); border: 1.5px solid var(--line);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700;
+      white-space: nowrap; cursor: pointer; flex-shrink: 0;
+    }
+    .preset.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 10px; display: grid; gap: 8px;
+    }
+    .saved-list { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0; }
+    .saved-chip {
+      min-width: 118px; border: 1.5px solid var(--line); background: #f8fbff;
+      border-radius: 10px; padding: 6px; display: grid; gap: 4px; justify-items: center;
+      cursor: pointer; position: relative; flex-shrink: 0;
+    }
+    .saved-chip.active { border-color: var(--navy); background: var(--gold-soft); }
+    .saved-chip .del {
+      position: absolute; top: 3px; left: 5px; color: var(--danger);
+      font-weight: 900; font-size: 12px; cursor: pointer;
+    }
+    .saved-chip svg { width: 64px; height: 52px; }
+    .saved-chip .meta { font-size: 11px; font-weight: 800; color: var(--navy); text-align: center; }
+
+    .canvas-box {
+      background: #f8fbff; border: 1.5px solid var(--line); border-radius: 12px;
+      padding: 6px; display: grid; place-items: center; gap: 4px;
+    }
+    svg#svg { width: 100%; max-width: 520px; height: auto; touch-action: manipulation; }
+
+    .row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    label { display: grid; gap: 2px; font-size: 11px; color: var(--muted); font-weight: 700; }
+    input {
+      width: 100%; padding: 7px 8px; border: 1.5px solid var(--line); border-radius: 8px;
+      font: inherit; font-size: 13.5px; font-weight: 800; color: var(--ink); background: #fbfdff;
+      text-align: center;
+    }
+    input.text-input { text-align: right; }
+    .chk { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--navy); }
+    .chk input { width: auto; }
+
+    .sel-bar {
+      background: var(--gold-soft); border: 1.5px solid #e7d18c; border-radius: 10px;
+      padding: 8px; display: grid; gap: 6px;
+    }
+    .sel-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800; color: #5c4300; }
+    .btn {
+      border: none; border-radius: 9px; padding: 8px 12px; font: inherit;
+      font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-light { background: #eef3f8; color: var(--ink); }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .stat-box {
+      background: #eef4fa; border: 1px solid #c6d6e6; border-radius: 10px;
+      padding: 8px 10px; text-align: center;
+    }
+    .stat-box small { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+    .stat-box strong { font-size: 16px; color: var(--navy); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: right; }
+    th { background: #eef4fa; color: var(--navy); }
+    .bom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+    .bom-box { border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: #fbfdff; }
+    .bom-box strong { display: block; margin-bottom: 6px; font-size: 13px; color: var(--navy); }
+    .note-warn {
+      background: var(--gold-soft); border: 1px solid #e7d18c; color: #5c4300;
+      border-radius: 8px; padding: 7px 9px; font-size: 11.5px; font-weight: 700;
+    }
+
+    .print-header { display: none; }
+
+    .bottom {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #0f2940;
+      border-top: 2px solid var(--gold); display: grid; grid-template-columns: repeat(8, 1fr);
+      gap: 2px; padding: 6px 4px; z-index: 30;
+    }
+    .tool {
+      background: transparent; color: #e6eef5; border: none; border-radius: 9px;
+      padding: 6px 2px; font: inherit; font-size: 10px; font-weight: 700;
+      display: grid; justify-items: center; gap: 2px; cursor: pointer;
+    }
+    .tool.active { background: var(--gold); color: var(--ink); }
+    @media print {
+      .no-print, .bottom, .presets, .topbar { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .wrap { max-width: 100%; padding: 0; }
+      .card { border: 1px solid #999; break-inside: avoid; }
+      .print-header {
+        display: flex; justify-content: space-between; align-items: center;
+        border-bottom: 2px solid #0f3d5e; padding-bottom: 8px; margin-bottom: 8px;
+      }
+      #savedCard { display: block !important; }
+      #savedCard label, #savedCard button, .saved-chip .del { display: none !important; }
+      .saved-list { flex-wrap: wrap; overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">
+    <div class="logo">ر</div>
+    <div>
+      <h1>الربيدي ديلوكس للألمنيوم — صنعاء</h1>
+      <small>15 قالباً قابلاً للتعديل + حصر الأعمدة والهدر | <span dir="ltr">@Rubaidi.o</span></small>
+    </div>
+  </div>
+  <div class="phone">772507747</div>
+</div>
+
+<div class="wrap">
+  <div class="print-header">
+    <div>
+      <strong style="font-size:16px;color:#0f3d5e;">الربيدي ديلوكس للألمنيوم — صنعاء</strong>
+      <div style="font-size:12px;color:#334155;">العميل: <span id="printClientName">عميل</span> | التاريخ: <span id="printDate"></span></div>
+    </div>
+    <div style="text-align:left;font-size:12px;font-weight:700;color:#0f3d5e;">
+      <div>772507747 / 00967772507747</div>
+      <div dir="ltr">@Rubaidi.o</div>
+    </div>
+  </div>
+
+  <div class="card no-print">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+      <strong style="font-size:12.5px;">القوالب (15 قالب قابل للتعديل والحفظ)</strong>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-gold" style="padding:5px 10px;font-size:11.5px;" onclick="saveCurrentToTemplate()">حفظ هذا الشكل في القالب المحدد</button>
+        <button class="btn btn-light" style="padding:5px 9px;font-size:11.5px;" onclick="resetTemplates()">استعادة الافتراضي</button>
+      </div>
+    </div>
+    <div id="presetsBar" class="presets"></div>
+  </div>
+
+  <div class="card no-print" id="savedCard">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <strong style="font-size:13px;">الطيقان المحفوظة: <span id="savedCount">0 حبة</span></strong>
+      <button class="btn btn-light" style="padding:5px 9px;font-size:11.5px;" onclick="resetAll()">عميل جديد</button>
+    </div>
+    <label>اسم العميل
+      <input id="clientName" class="text-input" type="text" placeholder="اكتب اسم العميل" oninput="onJobChange()">
+    </label>
+    <div id="savedList" class="saved-list"></div>
+  </div>
+
+  <div class="card">
+    <div class="canvas-box">
+      <svg id="svg" viewBox="0 0 420 310"></svg>
+    </div>
+
+    <div class="sel-bar no-print">
+      <div class="sel-head">
+        <span>المحدد: <span id="selType">ثابت</span></span>
+        <span id="selDim">0 × 0 سم</span>
+      </div>
+      <div class="row-2">
+        <label>العرض (سم) <input id="selW" type="number" step="0.5" oninput="resizeCell('w', true)" onchange="resizeCell('w', false)"></label>
+        <label>الارتفاع (سم) <input id="selH" type="number" step="0.5" oninput="resizeCell('h', true)" onchange="resizeCell('h', false)"></label>
+      </div>
+    </div>
+
+    <div class="row-4 no-print">
+      <label>عرض (سم) <input id="winW" type="number" value="100" step="0.5" oninput="onDimChange()"></label>
+      <label>طول (سم) <input id="winH" type="number" value="160" step="0.5" oninput="onDimChange()"></label>
+      <label>جالس (سم) <input id="archH" type="number" value="135" min="0" step="0.5" oninput="onDimChange()"></label>
+      <label>عدد <input id="winQty" type="number" value="1" min="1" oninput="render()"></label>
+    </div>
+
+    <div class="actions no-print" style="justify-content:space-between;">
+      <label class="chk">
+        <input id="lockSashChk" type="checkbox" checked />
+        تثبيت الدرفة والثابت السفلي (التغيّر فوق فقط)
+      </label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-light" type="button" onclick="resetCurrentTo3Tiers()">إعادة 3 طوابق</button>
+        <button class="btn btn-light" type="button" onclick="updateSelectedWindow()">تحديث المحدد</button>
+        <button class="btn btn-green" type="button" onclick="saveNewWindow()">+ حفظ طاقة جديدة</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <strong style="font-size:13.5px;">ملخص المساحات (الأمتار المربعة)</strong>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <small>إجمالي متر مربع الطيقان</small>
+        <strong id="totalWinSqm">0.00 م²</strong>
+      </div>
+      <div class="stat-box">
+        <small>إجمالي متر مربع الزجاج</small>
+        <strong id="totalGlassSqm">0.00 م²</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="card no-print">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <strong style="font-size:13px;">فضلات الورشة المتوفرة (اختياري — أطوال بالسم مفصولة بفاصلة)</strong>
+      <button class="btn btn-light" type="button" style="padding:5px 9px;font-size:11.5px;" onclick="clearScrap()">مسح</button>
+    </div>
+    <div class="row-2">
+      <label>تيوب حلق 2068 <input id="scrapTube" type="text" placeholder="مثال: 140, 85" oninput="onJobChange()"></label>
+      <label>قاطع 2999 <input id="scrapMul" type="text" placeholder="مثال: 120" oninput="onJobChange()"></label>
+      <label>درفة 2067 <input id="scrapSash" type="text" placeholder="مثال: 160, 70" oninput="onJobChange()"></label>
+      <label>بركلوز 1652 <input id="scrapBead" type="text" placeholder="مثال: 110" oninput="onJobChange()"></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <strong style="font-size:13.5px;">1. جدول قص الألمنيوم (<span id="cutClientTitle">عميل</span>)</strong>
+    <div id="cuts"></div>
+  </div>
+
+  <div class="card">
+    <strong style="font-size:13.5px;">2. جدول مقاسات الزجاج</strong>
+    <div id="glass"></div>
+  </div>
+
+  <div class="card">
+    <strong style="font-size:13.5px;">3. حصر الأعمدة (5.80 م) والإكسسوارات والهدر</strong>
+    <div id="bomSection" class="bom-grid"></div>
+    <div id="cutPlanSection"></div>
+  </div>
+
+  <div class="actions no-print">
+    <button class="btn btn-navy" type="button" onclick="preparePrint()">طباعة / حفظ PDF</button>
+    <button class="btn btn-gold" type="button" onclick="copyCutSummary()">نسخ ملخص القص</button>
+    <button class="btn btn-green" type="button" onclick="shareWhatsAppSummary()">إرسال واتساب</button>
+  </div>
+</div>
+
+<div class="bottom no-print">
+  <button class="tool" onclick="undo()">↶<span>تراجع</span></button>
+  <button class="tool" onclick="removeCell()">✕<span>إلغاء</span></button>
+  <button class="tool" onclick="splitCell('v')">◫<span>عمودي</span></button>
+  <button class="tool" onclick="splitCell('h')">⬓<span>أفقي</span></button>
+  <button class="tool" id="t_fixed" onclick="setType('fixed')">▢<span>ثابت</span></button>
+  <button class="tool" id="t_right" onclick="setType('sash_right')">◧<span>يمين</span></button>
+  <button class="tool" id="t_left" onclick="setType('sash_left')">◨<span>يسار</span></button>
+  <button class="tool" id="t_hopper" onclick="setType('hopper')">⬔<span>قلاب</span></button>
+</div>
+
+<script>
+const DED_TUBE = 3.75, DED_MUL = 3.5, DED_BEAD = 3.0, DED_FGW = 1.5, DED_FGH = 1.0, DED_SG = 9.0;
+const BAR_LEN_CM = 580, KERF_CM = 0.4, ARCH_BEND_EXTRA = 20;
+const TPL_KEY = 'alrubaidi_v9_templates_15';
+const JOB_KEY = 'alrubaidi_v9_active_job';
+const names = { fixed: 'ثابت', sash_left: 'درفة يسار', sash_right: 'درفة يمين', hopper: 'قلاب' };
+
+let uid = 1, clipSeq = 1, hist = [], root = null, selId = null, boxes = {};
+let lockedSashW = 30, lockedSashH = 67, lockedBotH = 30;
+let savedItems = [], activeIdx = -1;
+let templates = [], activeTplIdx = 0;
+
+const fmt = (n) => Number(Number(n || 0).toFixed(1));
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const leaf = (type = 'fixed') => ({ id: uid++, kind: 'leaf', type });
+
+function buildDefaultTemplates() {
+  const mk = (id, name, W, H, A, tree) => ({ id, name, W, H, A, root: tree });
+  const sideSashes = () => ({ id: uid++, kind: 'split', dir: 'v', ratios: [0.32, 0.36, 0.32], children: [leaf('sash_left'), leaf('fixed'), leaf('sash_right')] });
+  const bot2 = () => ({ id: uid++, kind: 'split', dir: 'v', ratios: [0.5, 0.5], children: [leaf('fixed'), leaf('fixed')] });
+  return [
+    mk('t1', '1. عقد كلاسيك', 100, 160, 135, { id: uid++, kind: 'split', dir: 'h', ratios: [0.33, 0.46, 0.21], children: [leaf('fixed'), sideSashes(), leaf('fixed')] }),
+    mk('t2', '2. عقد 3+2', 108, 160, 130, { id: uid++, kind: 'split', dir: 'h', ratios: [0.30, 0.45, 0.25], children: [bot2(), sideSashes(), bot2()] }),
+    mk('t3', '3. قوس عريض', 160, 170, 120, { id: uid++, kind: 'split', dir: 'h', ratios: [0.28, 0.52, 0.20], children: [leaf('fixed'), sideSashes(), bot2()] }),
+    mk('t4', '4. مستطيل+سفلي', 185, 140, 0, { id: uid++, kind: 'split', dir: 'h', ratios: [0.76, 0.24], children: [sideSashes(), leaf('fixed')] }),
+    mk('t5', '5. مستطيل 3 طوابق', 130, 170, 0, { id: uid++, kind: 'split', dir: 'h', ratios: [0.22, 0.58, 0.20], children: [leaf('fixed'), sideSashes(), bot2()] }),
+    mk('t6', '6. درفتين', 120, 120, 0, { id: uid++, kind: 'split', dir: 'v', ratios: [0.5, 0.5], children: [leaf('sash_left'), leaf('sash_right')] }),
+    mk('t7', '7. درفة واحدة', 60, 120, 0, leaf('sash_right')),
+    mk('t8', '8. ثابت', 100, 100, 0, leaf('fixed')),
+    mk('t9', '9. قلاب', 60, 60, 0, leaf('hopper')),
+    mk('t10', '10. قلاب+ثابت', 60, 120, 0, { id: uid++, kind: 'split', dir: 'h', ratios: [0.5, 0.5], children: [leaf('hopper'), leaf('fixed')] }),
+    mk('t11', '11. قالب 11', 120, 150, 0, { id: uid++, kind: 'split', dir: 'h', ratios: [0.3, 0.7], children: [leaf('fixed'), { id: uid++, kind: 'split', dir: 'v', ratios: [0.5, 0.5], children: [leaf('sash_left'), leaf('sash_right')] }] }),
+    mk('t12', '12. قالب 12', 140, 150, 115, { id: uid++, kind: 'split', dir: 'h', ratios: [0.28, 0.5, 0.22], children: [leaf('fixed'), { id: uid++, kind: 'split', dir: 'v', ratios: [0.3, 0.4, 0.3], children: [leaf('fixed'), leaf('hopper'), leaf('fixed')] }, leaf('fixed')] }),
+    mk('t13', '13. قالب 13', 150, 140, 0, { id: uid++, kind: 'split', dir: 'v', ratios: [0.33, 0.34, 0.33], children: [leaf('sash_left'), leaf('fixed'), leaf('sash_right')] }),
+    mk('t14', '14. قالب 14', 100, 160, 130, leaf('fixed')),
+    mk('t15', '15. قالب 15', 100, 150, 0, { id: uid++, kind: 'split', dir: 'v', ratios: [0.5, 0.5], children: [leaf('fixed'), leaf('fixed')] })
+  ];
+}
+
+function loadTemplates() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(TPL_KEY) || 'null');
+    if (Array.isArray(raw) && raw.length === 15) { templates = raw; return; }
+  } catch (_) {}
+  templates = buildDefaultTemplates();
+}
+
+function saveTemplates() {
+  try { localStorage.setItem(TPL_KEY, JSON.stringify(templates)); } catch (_) {}
+}
+
+function persistJob() {
+  try {
+    localStorage.setItem(JOB_KEY, JSON.stringify({
+      clientName: clientName.value || '',
+      savedItems,
+      activeIdx,
+      scrap: {
+        tube: scrapTube.value || '',
+        mul: scrapMul.value || '',
+        sash: scrapSash.value || '',
+        bead: scrapBead.value || ''
+      }
+    }));
+  } catch (_) {}
+}
+
+function loadJob() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(JOB_KEY) || 'null');
+    if (!raw) return false;
+    clientName.value = raw.clientName || '';
+    savedItems = Array.isArray(raw.savedItems) ? raw.savedItems : [];
+    activeIdx = typeof raw.activeIdx === 'number' ? raw.activeIdx : -1;
+    scrapTube.value = raw.scrap?.tube || '';
+    scrapMul.value = raw.scrap?.mul || '';
+    scrapSash.value = raw.scrap?.sash || '';
+    scrapBead.value = raw.scrap?.bead || '';
+    if (savedItems.length) {
+      const idx = activeIdx >= 0 && activeIdx < savedItems.length ? activeIdx : 0;
+      loadSaved(idx);
+      return true;
+    }
+  } catch (_) {}
+  return false;
+}
+
+function onJobChange() {
+  renderPrintHeader();
+  renderTables();
+  persistJob();
+}
+
+function renderPresetsBar() {
+  presetsBar.innerHTML = templates.map((t, i) =>
+    `<button class="preset ${i === activeTplIdx ? 'active' : ''}" onclick="loadTemplate(${i})">${t.name}</button>`
+  ).join('');
+}
+
+function loadTemplate(i) {
+  activeTplIdx = i;
+  activeIdx = -1;
+  const t = templates[i];
+  winW.value = t.W; winH.value = t.H; archH.value = t.A;
+  root = clone(t.root);
+  selId = firstLeaf(root).id;
+  renderPresetsBar();
+  render();
+}
+
+function saveCurrentToTemplate() {
+  const t = templates[activeTplIdx];
+  if (!t) return;
+  t.W = Math.max(20, parseFloat(winW.value) || 100);
+  t.H = Math.max(20, parseFloat(winH.value) || 160);
+  t.A = parseFloat(archH.value) || 0;
+  t.root = clone(root);
+  saveTemplates();
+  alert(`تم حفظ الشكل في: ${t.name}`);
+}
+
+function resetTemplates() {
+  if (!confirm('هل تريد استعادة القوالب الافتراضية؟')) return;
+  templates = buildDefaultTemplates();
+  saveTemplates();
+  loadTemplate(0);
+}
+
+function resetCurrentTo3Tiers() {
+  const W = Math.max(20, parseFloat(winW.value) || 100);
+  const H = Math.max(20, parseFloat(winH.value) || 160);
+  const iw = Math.max(20, W - DED_TUBE * 2);
+  const ih = Math.max(20, H - DED_TUBE * 2);
+  const availH = Math.max(15, ih - 2 * DED_MUL);
+  const bot = Math.min(availH * 0.4, Math.max(10, lockedBotH));
+  const mid = Math.min(availH - bot - 8, Math.max(20, lockedSashH));
+  const top = Math.max(8, availH - bot - mid);
+  const availW = Math.max(15, iw - 2 * DED_MUL);
+  const side = Math.min(availW * 0.4, Math.max(12, lockedSashW));
+  const midW = Math.max(10, availW - 2 * side);
+
+  pushHist();
+  root = {
+    id: uid++, kind: 'split', dir: 'h',
+    ratios: [top / availH, mid / availH, bot / availH],
+    children: [
+      leaf('fixed'),
+      {
+        id: uid++, kind: 'split', dir: 'v',
+        ratios: [side / availW, midW / availW, side / availW],
+        children: [leaf('sash_left'), leaf('fixed'), leaf('sash_right')]
+      },
+      leaf('fixed')
+    ]
+  };
+  selId = firstLeaf(root).id;
+  render();
+}
+
+function renderPrintHeader() {
+  const name = (clientName.value || '').trim() || 'عميل';
+  const el = document.getElementById('cutClientTitle');
+  if (el) el.textContent = name;
+  const pName = document.getElementById('printClientName');
+  const pDate = document.getElementById('printDate');
+  if (pName) pName.textContent = name;
+  if (pDate) pDate.textContent = new Date().toLocaleDateString('ar-YE');
+}
+
+function preparePrint() {
+  renderPrintHeader();
+  try {
+    window.print();
+  } catch (_) {
+    alert('العارض الداخلي لا يدعم حفظ PDF مباشرة. افتح الملف في Chrome ثم اختر طباعة / حفظ PDF، أو استخدم زر إرسال واتساب.');
+  }
+}
+
+async function copyCutSummary() {
+  const client = (clientName.value || '').trim() || 'عميل';
+  const rows = Array.from(document.querySelectorAll('#cuts tbody tr'))
+    .map((tr) => Array.from(tr.children).map((td) => td.textContent.trim()).join(' | '))
+    .join('\n');
+
+  const msg = [
+    'الربيدي ديلوكس للألمنيوم — صنعاء',
+    `جدول قص الألمنيوم — العميل: ${client}`,
+    rows || 'لا توجد بيانات قص محفوظة.',
+    'تواصل: 772507747 / 00967772507747 | @Rubaidi.o'
+  ].join('\n');
+
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(msg);
+      alert('تم نسخ ملخص القص إلى الحافظة.');
+      return;
+    }
+  } catch (_) {}
+
+  alert('تعذر النسخ التلقائي في هذا العارض؛ استخدم زر إرسال واتساب أو افتح الصفحة في Chrome.');
+}
+
+function buildWhatsAppSummary() {
+  const client = (clientName.value || '').trim() || 'عميل';
+  const list = savedItems.length ? savedItems : [makeCurrentSnapshot()];
+  const totalQty = list.reduce((s, x) => s + x.qty, 0);
+  const bomRows = Array.from(document.querySelectorAll('#bomSection tbody tr'))
+    .map((tr) => Array.from(tr.children).map((td) => td.textContent.trim()).join(' | '))
+    .join('\n');
+
+  return [
+    'الربيدي ديلوكس للألمنيوم — صنعاء',
+    `العميل: ${client} | الطيقان: ${totalQty} حبة`,
+    `المساحات: ${totalWinSqm.textContent} | الزجاج: ${totalGlassSqm.textContent}`,
+    bomRows,
+    'تواصل: 772507747 / 00967772507747 | @Rubaidi.o'
+  ].join('\n');
+}
+
+async function shareWhatsAppSummary() {
+  const msg = buildWhatsAppSummary();
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(msg);
+    }
+  } catch (_) {}
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ text: msg });
+      return;
+    } catch (_) {}
+  }
+
+  alert('تم نسخ ملخص الواتساب إلى الحافظة. افتح واتساب والصقه في المحادثة.');
+}
+
+function find(n, id, p = null, i = -1) {
+  if (!n) return null;
+  if (n.id === id) return { n, p, i };
+  if (n.children) for (let k = 0; k < n.children.length; k++) {
+    const r = find(n.children[k], id, n, k);
+    if (r) return r;
+  }
+  return null;
+}
+const firstLeaf = (n) => (!n || n.kind === 'leaf') ? n : firstLeaf(n.children[0]);
+
+function pushHist() { hist.push(clone(root)); if (hist.length > 25) hist.shift(); }
+function undo() {
+  if (!hist.length) return;
+  root = hist.pop();
+  if (!find(root, selId)) selId = firstLeaf(root)?.id ?? null;
+  render();
+}
+
+function containsSash(n) {
+  if (!n) return false;
+  if (n.kind === 'leaf') return n.type !== 'fixed';
+  return (n.children || []).some(containsSash);
+}
+
+function onDimChange() {
+  if (lockSashChk.checked) {
+    const iw = Math.max(20, parseFloat(winW.value) || 100) - DED_TUBE * 2;
+    const ih = Math.max(20, parseFloat(winH.value) || 160) - DED_TUBE * 2;
+    applyLockedToTree(root, iw, ih, true);
+  }
+  render();
+}
+
+function applyLockedToTree(node, w, h, isRoot) {
+  if (!node || node.kind !== 'split') return;
+  const n = node.children.length;
+  const avail = (node.dir === 'v' ? w : h) - (n - 1) * DED_MUL;
+  if (avail <= 20) return;
+
+  if (node.dir === 'h' && isRoot && n === 3) {
+    const bot = Math.min(avail * 0.45, Math.max(10, lockedBotH));
+    const mid = Math.min(avail - bot - 8, Math.max(15, lockedSashH));
+    const top = Math.max(8, avail - bot - mid);
+    node.ratios = [top / avail, mid / avail, bot / avail];
+  } else if (node.dir === 'h' && isRoot && n === 2) {
+    const bot = Math.min(avail * 0.45, Math.max(10, lockedBotH));
+    const top = Math.max(10, avail - bot);
+    node.ratios = [top / avail, bot / avail];
+  } else if (node.dir === 'v') {
+    const hasSash = node.children.map(containsSash);
+    const sCnt = hasSash.filter(Boolean).length;
+    const fCnt = n - sCnt;
+    if (sCnt > 0 && fCnt > 0 && lockedSashW * sCnt < avail - 10) {
+      const perF = (avail - lockedSashW * sCnt) / fCnt;
+      node.ratios = hasSash.map((isS) => (isS ? lockedSashW : perF) / avail);
+    }
+  }
+
+  const s = node.ratios.reduce((a, b) => a + b, 0) || 1;
+  node.children.forEach((ch, i) => {
+    const cw = node.dir === 'v' ? avail * (node.ratios[i] / s) : w;
+    const chH = node.dir === 'h' ? avail * (node.ratios[i] / s) : h;
+    applyLockedToTree(ch, cw, chH, false);
+  });
+}
+
+function splitCell(dir) {
+  const f = find(root, selId);
+  if (!f || f.n.kind !== 'leaf') return;
+  pushHist();
+  const a = leaf(f.n.type), b = leaf('fixed');
+  const sp = { id: uid++, kind: 'split', dir, ratios: [0.5, 0.5], children: [a, b] };
+  if (!f.p) root = sp; else f.p.children[f.i] = sp;
+  selId = a.id;
+  render();
+}
+
+function removeCell() {
+  const f = find(root, selId);
+  if (!f || !f.p) return;
+  pushHist();
+  f.p.children.splice(f.i, 1); f.p.ratios.splice(f.i, 1);
+  if (f.p.children.length === 1) {
+    const rem = f.p.children[0], pf = find(root, f.p.id);
+    if (!pf?.p) root = rem; else pf.p.children[pf.i] = rem;
+    selId = firstLeaf(rem).id;
+  } else {
+    const s = f.p.ratios.reduce((x, y) => x + y, 0) || 1;
+    f.p.ratios = f.p.ratios.map((x) => x / s);
+    selId = firstLeaf(f.p.children[0]).id;
+  }
+  render();
+}
+
+function setType(type) {
+  const f = find(root, selId);
+  if (!f || f.n.kind !== 'leaf') return;
+  pushHist(); f.n.type = type; render();
+}
+
+function resizeCell(axis, isLive = false) {
+  const input = axis === 'w' ? selW : selH;
+  const val = parseFloat(input.value);
+  if (!Number.isFinite(val) || val <= 5) return;
+
+  const fLeaf = find(root, selId);
+  if (fLeaf?.n) {
+    if (fLeaf.n.type !== 'fixed') {
+      if (axis === 'w') lockedSashW = val;
+      else lockedSashH = val;
+    } else if (axis === 'h' && fLeaf.p === root && fLeaf.i === root.children.length - 1) {
+      lockedBotH = val;
+    }
+  }
+
+  const targetDir = axis === 'w' ? 'v' : 'h';
+  let cur = selId;
+  while (cur) {
+    const f = find(root, cur);
+    if (!f || !f.p) return;
+    if (f.p.dir === targetDir) {
+      const box = boxes[f.p.id];
+      if (!box) return;
+      const n = f.p.children.length;
+      const avail = (axis === 'w' ? box.w : box.h) - (n - 1) * DED_MUL;
+      if (avail <= 20) return;
+      const nr = Math.min(0.85, Math.max(0.08, val / avail));
+      pushHist();
+      if (axis === 'w' && n === 3 && (f.i === 0 || f.i === 2)) {
+        const sideR = Math.min(0.42, Math.max(0.1, nr));
+        const midR = Math.max(0.16, 1 - 2 * sideR);
+        const norm = 2 * sideR + midR;
+        f.p.ratios = [sideR / norm, midR / norm, sideR / norm];
+      } else {
+        const rem = 1 - nr;
+        const others = f.p.ratios.map((_, idx) => idx).filter((idx) => idx !== f.i);
+        const oSum = others.reduce((s, idx) => s + (f.p.ratios[idx] || 0), 0);
+        f.p.ratios = f.p.ratios.map((r, idx) => idx === f.i ? nr : (oSum > 0 ? (r / oSum) * rem : rem / others.length));
+      }
+      render({ preserveFocusId: isLive ? input.id : null });
+      return;
+    }
+    cur = f.p.id;
+  }
+}
+
+function layout(n, x, y, w, h, muls, leaves) {
+  boxes[n.id] = { x, y, w, h };
+  if (n.kind === 'leaf') { leaves.push({ n, x, y, w, h }); return; }
+  const c = n.children.length, s = n.ratios.reduce((a, b) => a + b, 0) || 1, mt = (c - 1) * DED_MUL;
+  if (n.dir === 'v') {
+    const aw = Math.max(5, w - mt); let cx = x;
+    for (let i = 0; i < c; i++) {
+      const cw = aw * (n.ratios[i] / s);
+      layout(n.children[i], cx, y, cw, h, muls, leaves); cx += cw;
+      if (i < c - 1) { muls.push({ dir: 'v', len: h, x: cx, y, w: DED_MUL, h }); cx += DED_MUL; }
+    }
+  } else {
+    const ah = Math.max(5, h - mt); let cy = y;
+    for (let i = 0; i < c; i++) {
+      const ch = ah * (n.ratios[i] / s);
+      layout(n.children[i], x, cy, w, ch, muls, leaves); cy += ch;
+      if (i < c - 1) { muls.push({ dir: 'h', len: w, x, y: cy, w, h: DED_MUL }); cy += DED_MUL; }
+    }
+  }
+}
+
+function buildSvgMarkup(tree, W, H, A, vw, vh, pad, interactive = false) {
+  const hasArch = A > 0 && A < H, rise = hasArch ? (H - A) : 0;
+  const iw = Math.max(10, W - DED_TUBE * 2), ih = Math.max(10, H - DED_TUBE * 2);
+  const muls = [], leaves = [];
+  layout(tree, DED_TUBE, DED_TUBE, iw, ih, muls, leaves);
+
+  const sc = Math.min((vw - pad * 2) / W, (vh - pad * 2) / H);
+  const dw = W * sc, dh = H * sc, ox = (vw - dw) / 2, oy = (vh - dh) / 2;
+  const risePx = hasArch ? Math.max(8, rise * sc) : 0;
+  const ay = oy + risePx, rx = dw / 2;
+  const tubePx = Math.max(2.5, DED_TUBE * sc);
+  const inX = ox + tubePx, inW = Math.max(4, iw * sc), inRx = Math.max(2, inW / 2);
+  const inRise = hasArch ? Math.max(5, risePx - tubePx * 0.65) : 0;
+  const inAy = hasArch ? ay : (oy + tubePx);
+  const clipId = `archClip_${clipSeq++}`;
+
+  const archPathD = hasArch
+    ? `M ${inX} ${inAy} A ${inRx} ${inRise} 0 0 1 ${inX + inW} ${inAy} L ${inX + inW} ${oy + dh - tubePx} L ${inX} ${oy + dh - tubePx} Z`
+    : `M ${inX} ${inAy} L ${inX + inW} ${inAy} L ${inX + inW} ${oy + dh - tubePx} L ${inX} ${oy + dh - tubePx} Z`;
+
+  let s = `<defs><clipPath id="${clipId}"><path d="${archPathD}"/></clipPath></defs>`;
+  if (hasArch) {
+    s += `<path d="M ${ox} ${ay} A ${rx} ${risePx} 0 0 1 ${ox + dw} ${ay} L ${ox + dw} ${oy + dh} L ${ox} ${oy + dh} Z" fill="#17202a" stroke="#0f2940" stroke-width="1.5"/>`;
+    s += `<path d="${archPathD}" fill="#fff"/>`;
+  } else {
+    s += `<rect x="${ox}" y="${oy}" width="${dw}" height="${dh}" fill="#17202a" rx="2"/>`;
+    s += `<rect x="${inX}" y="${inAy}" width="${inW}" height="${Math.max(4, ih * sc)}" fill="#fff"/>`;
+  }
+
+  s += `<g clip-path="url(#${clipId})">`;
+  muls.forEach((m) => s += `<rect x="${ox + m.x * sc}" y="${oy + m.y * sc}" width="${Math.max(1.5, m.w * sc)}" height="${Math.max(1.5, m.h * sc)}" fill="#1f2d3d"/>`);
+  leaves.forEach((l) => {
+    const lx = ox + l.x * sc, ly = oy + l.y * sc, lw = l.w * sc, lh = l.h * sc;
+    const active = interactive && l.n.id === selId;
+    const col = active ? '#d92d20' : '#475569';
+    s += `<g ${interactive ? `onclick="selId=${l.n.id};render()" style="cursor:pointer;"` : ''}>`;
+    s += `<rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" fill="${l.n.type === 'fixed' ? '#f4f8fc' : '#dceefa'}" stroke="${active ? '#d92d20' : '#334155'}" stroke-width="${active ? 3 : 1}"/>`;
+    if (l.n.type === 'sash_right') s += `<polyline points="${lx+lw},${ly+1} ${lx+3},${ly+lh/2} ${lx+lw},${ly+lh-1}" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>`;
+    if (l.n.type === 'sash_left')  s += `<polyline points="${lx},${ly+1} ${lx+lw-3},${ly+lh/2} ${lx},${ly+lh-1}" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>`;
+    if (l.n.type === 'hopper')     s += `<polyline points="${lx+1},${ly+lh-1} ${lx+lw/2},${ly+3} ${lx+lw-1},${ly+lh-1}" fill="none" stroke="#0f6cbd" stroke-width="1.2" stroke-dasharray="3,2"/>`;
+    if (interactive && lw > 24 && lh > 22) {
+      s += `<text x="${lx+lw/2}" y="${ly+lh/2-3}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f2940">${names[l.n.type]}</text>`;
+      s += `<text x="${lx+lw/2}" y="${ly+lh/2+9}" text-anchor="middle" font-size="8.5" font-weight="700" fill="${col}">${fmt(l.w)}×${fmt(l.h)}</text>`;
+    }
+    s += `</g>`;
+  });
+  s += `</g>`;
+
+  if (hasArch) {
+    s += `<path d="M ${inX} ${inAy} A ${inRx} ${inRise} 0 0 1 ${inX + inW} ${inAy}" fill="none" stroke="#1f2d3d" stroke-width="2"/>`;
+  }
+
+  if (interactive) {
+    s += `<text x="${vw/2}" y="${oy + dh + 20}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f3d5e">${fmt(W)} سم</text>`;
+    s += `<text x="${ox - 16}" y="${vh/2}" text-anchor="middle" font-size="11" font-weight="800" fill="#0f3d5e" transform="rotate(-90 ${ox - 16} ${vh/2})">${hasArch ? 'جالس ' + fmt(A) : fmt(H)} سم</text>`;
+  }
+  return { svg: s, muls, leaves };
+}
+
+function makeCurrentSnapshot() {
+  return {
+    W: Math.max(20, parseFloat(winW.value) || 100),
+    H: Math.max(20, parseFloat(winH.value) || 160),
+    A: parseFloat(archH.value) || 0,
+    qty: Math.max(1, parseInt(winQty.value, 10) || 1),
+    root: clone(root)
+  };
+}
+
+function saveNewWindow() {
+  savedItems.push(makeCurrentSnapshot());
+  activeIdx = savedItems.length - 1;
+  renderSavedList();
+  renderTables();
+  persistJob();
+}
+
+function updateSelectedWindow() {
+  if (activeIdx >= 0 && savedItems[activeIdx]) {
+    savedItems[activeIdx] = makeCurrentSnapshot();
+    renderSavedList();
+    renderTables();
+    persistJob();
+  } else {
+    saveNewWindow();
+  }
+}
+
+function loadSaved(idx) {
+  const it = savedItems[idx];
+  if (!it) return;
+  activeIdx = idx;
+  winW.value = it.W; winH.value = it.H; archH.value = it.A; winQty.value = it.qty;
+  root = clone(it.root);
+  selId = firstLeaf(root).id;
+  render();
+  persistJob();
+}
+
+function deleteSaved(idx, ev) {
+  ev.stopPropagation();
+  savedItems.splice(idx, 1);
+  if (activeIdx >= savedItems.length) activeIdx = savedItems.length - 1;
+  renderSavedList();
+  renderTables();
+  persistJob();
+}
+
+function resetAll() {
+  savedItems = []; activeIdx = -1;
+  clientName.value = '';
+  try { localStorage.removeItem(JOB_KEY); } catch (_) {}
+  renderPrintHeader();
+  renderSavedList();
+  loadTemplate(0);
+}
+
+function clearScrap() {
+  scrapTube.value = ''; scrapMul.value = ''; scrapSash.value = ''; scrapBead.value = '';
+  onJobChange();
+}
+
+function renderSavedList() {
+  savedCount.textContent = savedItems.reduce((s, x) => s + x.qty, 0) + ' حبة';
+  savedList.innerHTML = savedItems.map((it, i) => {
+    const thumb = buildSvgMarkup(it.root, it.W, it.H, it.A, 64, 52, 4, false).svg;
+    return `<div class="saved-chip ${i === activeIdx ? 'active' : ''}" onclick="loadSaved(${i})">
+      <span class="del" onclick="deleteSaved(${i}, event)">✕</span>
+      <svg viewBox="0 0 64 52">${thumb}</svg>
+      <div class="meta">${fmt(it.W)}×${fmt(it.H)} ${it.A > 0 ? `(ج ${fmt(it.A)})` : ''}<br>عدد: ${it.qty}</div>
+    </div>`;
+  }).join('');
+}
+
+function addCut(map, code, part, len, qty) {
+  const cleanLen = fmt(len);
+  const key = `${code}|${part}|${cleanLen}`;
+  if (!map.has(key)) map.set(key, { code, part, k: `${code} ${part}`, len: cleanLen, c: 0 });
+  map.get(key).c += qty;
+}
+
+function parseScrapLengths(raw) {
+  return String(raw || '').split(/[،,;\s]+/).map((v) => parseFloat(v)).filter((n) => Number.isFinite(n) && n > 5).map((len) => ({ len, isScrap: true }));
+}
+
+function barsNeeded(entries, scrapEntries = []) {
+  const valid = entries.filter((x) => x.len > 0).sort((a, b) => b.len - a.len);
+  const scrapBins = scrapEntries
+    .sort((a, b) => b.len - a.len)
+    .map((s, i) => ({ isScrap: true, barNo: `فضلة ${i + 1}`, capCm: s.len, cuts: [], used: 0 }));
+  const newBins = [];
+  const totalCm = valid.reduce((s, x) => s + x.len, 0);
+
+  const pickBestBin = (bins, need) => {
+    let bestIdx = -1;
+    let bestRem = Infinity;
+    for (let i = 0; i < bins.length; i++) {
+      const remAfter = bins[i].capCm - (bins[i].used + need);
+      if (remAfter >= -0.05 && remAfter < bestRem) {
+        bestRem = remAfter;
+        bestIdx = i;
+      }
+    }
+    return bestIdx;
+  };
+
+  for (const item of valid) {
+    const need = Math.min(BAR_LEN_CM, item.len + KERF_CM);
+    const sIdx = pickBestBin(scrapBins, need);
+    if (sIdx >= 0) {
+      scrapBins[sIdx].cuts.push(item);
+      scrapBins[sIdx].used += need;
+      continue;
+    }
+    const nIdx = pickBestBin(newBins, need);
+    if (nIdx >= 0) {
+      newBins[nIdx].cuts.push(item);
+      newBins[nIdx].used += need;
+    } else {
+      newBins.push({ isScrap: false, barNo: newBins.length + 1, capCm: BAR_LEN_CM, cuts: [item], used: need });
+    }
+  }
+
+  const usedScrap = scrapBins.filter((b) => b.cuts.length > 0);
+  const rawStockCm = newBins.length * BAR_LEN_CM;
+  const wastePct = rawStockCm > 0 ? (((rawStockCm - totalCm) / rawStockCm) * 100).toFixed(1) : '0.0';
+  const plan = [...usedScrap, ...newBins].map((b) => {
+    const remCm = fmt(Math.max(0, b.capCm - b.used));
+    const usedPct = Math.min(100, Math.round((Math.min(b.capCm, b.used) / b.capCm) * 100));
+    return { ...b, remCm, usedPct };
+  });
+  return { bars: newBins.length, scrapUsed: usedScrap.length, totalCm, wastePct, plan };
+}
+
+function groupCuts(cuts) {
+  const m = new Map();
+  cuts.forEach((c) => {
+    const k = String(c.len);
+    m.set(k, (m.get(k) || 0) + 1);
+  });
+  return Array.from(m.entries()).map(([len, cnt]) => cnt > 1 ? `${len}×${cnt}` : `${len}`);
+}
+
+function renderTables() {
+  renderPrintHeader();
+  const list = savedItems.length ? savedItems : [makeCurrentSnapshot()];
+  const cutMap = new Map(), glassMap = new Map();
+  let winSqm = 0, glassSqm = 0, totalWins = 0, totalSashes = 0, totalHoppers = 0, totalBeadCorners = 0, totalMuls = 0;
+
+  list.forEach((it) => {
+    totalWins += it.qty;
+    winSqm += ((it.W * it.H) / 10000) * it.qty;
+    const hasArch = it.A > 0 && it.A < it.H;
+    if (hasArch) {
+      addCut(cutMap, '2068', 'تيوب عرض أسفل', it.W, it.qty);
+      addCut(cutMap, '2068', 'جالس العقد', it.A, it.qty * 2);
+      const archRise = it.H - it.A;
+      const arc = it.W + archRise + ARCH_BEND_EXTRA;
+      addCut(cutMap, '2068', `قوس (+${ARCH_BEND_EXTRA} سم)`, arc, it.qty);
+      addCut(cutMap, '1652', `بركلوز قوس (+${ARCH_BEND_EXTRA} سم)`, arc, it.qty);
+    } else {
+      addCut(cutMap, '2068', 'تيوب عرض', it.W, it.qty * 2);
+      addCut(cutMap, '2068', 'تيوب ارتفاع', it.H, it.qty * 2);
+    }
+    const res = buildSvgMarkup(it.root, it.W, it.H, it.A, 420, 310, 34, false);
+    totalMuls += res.muls.length * it.qty;
+    res.muls.forEach((m) => addCut(cutMap, '2999', `قاطع ${m.dir === 'v' ? 'عمودي' : 'أفقي'}`, m.len, it.qty));
+    res.leaves.forEach((l) => {
+      const isTopArchLeaf = hasArch && l.y <= DED_TUBE + 0.5;
+      if (l.n.type === 'fixed') {
+        if (isTopArchLeaf) {
+          totalBeadCorners += 2 * it.qty;
+          addCut(cutMap, '1652', 'بركلوز عرض (أسفل العقد)', Math.max(5, l.w - DED_BEAD), 1 * it.qty);
+          addCut(cutMap, '1652', 'بركلوز طول (جوانب)', Math.max(5, l.h - DED_BEAD), 2 * it.qty);
+        } else {
+          totalBeadCorners += 4 * it.qty;
+          addCut(cutMap, '1652', 'بركلوز عرض', Math.max(5, l.w - DED_BEAD), 2 * it.qty);
+          addCut(cutMap, '1652', 'بركلوز طول', Math.max(5, l.h - DED_BEAD), 2 * it.qty);
+        }
+        const gw = Math.max(5, l.w - DED_FGW), gh = Math.max(5, l.h - DED_FGH);
+        glassSqm += ((gw * gh) / 10000) * it.qty;
+        const gk = `ثابت|${fmt(gw)}|${fmt(gh)}`;
+        if (!glassMap.has(gk)) glassMap.set(gk, { k: 'زجاج ثابت', w: fmt(gw), h: fmt(gh), c: 0 });
+        glassMap.get(gk).c += it.qty;
+      } else if (l.n.type === 'hopper') {
+        totalHoppers += it.qty;
+        addCut(cutMap, '2067', 'قلاب عرض', l.w, 2 * it.qty);
+        addCut(cutMap, '2067', 'قلاب طول', l.h, 2 * it.qty);
+        const gw = Math.max(5, l.w - DED_SG), gh = Math.max(5, l.h - DED_SG);
+        glassSqm += ((gw * gh) / 10000) * it.qty;
+        const gk = `قلاب|${fmt(gw)}|${fmt(gh)}`;
+        if (!glassMap.has(gk)) glassMap.set(gk, { k: 'زجاج قلاب', w: fmt(gw), h: fmt(gh), c: 0 });
+        glassMap.get(gk).c += it.qty;
+      } else {
+        totalSashes += it.qty;
+        addCut(cutMap, '2067', 'درفة عرض', l.w, 2 * it.qty);
+        addCut(cutMap, '2067', 'درفة طول', l.h, 2 * it.qty);
+        const gw = Math.max(5, l.w - DED_SG), gh = Math.max(5, l.h - DED_SG);
+        glassSqm += ((gw * gh) / 10000) * it.qty;
+        const gk = `درفة|${fmt(gw)}|${fmt(gh)}`;
+        if (!glassMap.has(gk)) glassMap.set(gk, { k: 'زجاج درفة', w: fmt(gw), h: fmt(gh), c: 0 });
+        glassMap.get(gk).c += it.qty;
+      }
+    });
+  });
+
+  totalWinSqm.textContent = `${winSqm.toFixed(2)} م²`;
+  totalGlassSqm.textContent = `${glassSqm.toFixed(2)} م²`;
+
+  const cutRows = Array.from(cutMap.values());
+  cuts.innerHTML = `<table><thead><tr><th>القطعة</th><th>المقاس (سم)</th><th>العدد</th></tr></thead><tbody>${cutRows.map((r) => `<tr><td>${r.k}</td><td>${r.len}</td><td>${r.c}</td></tr>`).join('')}</tbody></table>`;
+  glass.innerHTML = `<table><thead><tr><th>الزجاج</th><th>العرض</th><th>الارتفاع</th><th>العدد</th></tr></thead><tbody>${Array.from(glassMap.values()).map((r) => `<tr><td>${r.k}</td><td>${r.w}</td><td>${r.h}</td><td>${r.c}</td></tr>`).join('')}</tbody></table>`;
+
+  const byCode = { '2068': [], '2999': [], '2067': [], '1652': [] };
+  cutRows.forEach((r) => { for (let i = 0; i < r.c; i++) byCode[r.code]?.push({ len: r.len, label: r.part }); });
+
+  const tBars = barsNeeded(byCode['2068'], parseScrapLengths(scrapTube.value));
+  const mBars = barsNeeded(byCode['2999'], parseScrapLengths(scrapMul.value));
+  const sBars = barsNeeded(byCode['2067'], parseScrapLengths(scrapSash.value));
+  const bBars = barsNeeded(byCode['1652'], parseScrapLengths(scrapBead.value));
+  const rubberM = ((tBars.totalCm + sBars.totalCm) / 100 * 1.08).toFixed(1);
+  const totalMovable = totalSashes + totalHoppers;
+  const assemblyScrews = (totalWins * 4 + totalMovable * 4 + totalMovable * 2) * 4;
+  const mullionScrews = totalMuls * 4;
+
+  const profs = [
+    { name: 'تيوب حلق 2068', d: tBars },
+    { name: 'قاطع 2999', d: mBars },
+    { name: 'درفة/قلاب 2067', d: sBars },
+    { name: 'بركلوز 1652', d: bBars }
+  ];
+
+  bomSection.innerHTML = `
+    <div class="bom-box"><strong>الأعمدة (5.80 م) ونسبة الهدر</strong>
+      <table><thead><tr><th>القطاع</th><th>الأعمدة</th><th>الصافي</th><th>الهدر</th></tr></thead>
+      <tbody>${profs.map((p) => `<tr><td>${p.name}</td><td>${p.d.bars}${p.d.scrapUsed ? ' + ' + p.d.scrapUsed + ' فضلة' : ''}</td><td>${(p.d.totalCm/100).toFixed(2)} م</td><td>${p.d.wastePct}%</td></tr>`).join('')}</tbody></table>
+    </div>
+    <div class="bom-box"><strong>الإكسسوارات والربل</strong>
+      <table><thead><tr><th>البند</th><th>الكمية</th></tr></thead>
+      <tbody>
+        <tr><td>زوايا جمع تيوب</td><td>${totalWins * 4}</td></tr>
+        <tr><td>زوايا جمع درف وقلاب</td><td>${totalMovable * 4}</td></tr>
+        <tr><td>زوايا بركلوز 1652</td><td>${totalBeadCorners}</td></tr>
+        <tr><td>مفصلات درف (2 لكل درفة)</td><td>${totalSashes * 2}</td></tr>
+        <tr><td>مسكات / أقفال درف</td><td>${totalSashes}</td></tr>
+        <tr><td>قلاب (عدد)</td><td>${totalHoppers}</td></tr>
+        <tr><td>مفصلات / مقاصات قلاب</td><td>${totalHoppers * 2}</td></tr>
+        <tr><td>مسكات ضفدع (قلاب)</td><td>${totalHoppers}</td></tr>
+        <tr><td>براغي جمع (تيوب/درف/قلاب)</td><td>${assemblyScrews}</td></tr>
+        <tr><td>براغي قواطع 2999</td><td>${mullionScrews}</td></tr>
+        <tr><td>ربل (+8% هدر)</td><td>${rubberM} م</td></tr>
+      </tbody></table>
+      ${totalHoppers > 0 ? `<div class="note-warn" style="margin-top:6px;">تنبيه: القلاب لا يُفضّل في واجهة الصالة الرئيسية؛ يُستخدم غالباً للتهوية العلوية أو المناور مع مسكة ضفدع.</div>` : ''}
+    </div>
+  `;
+
+  cutPlanSection.innerHTML = `<div class="bom-grid">${profs.filter((p) => p.d.plan.length).map((p) => `
+    <div class="bom-box"><strong>مخطط قص ${p.name}</strong>
+      ${p.d.plan.map((b) => {
+        const remColor = b.remCm > 200 ? '#d92d20' : '#147d64';
+        return `<div style="margin-bottom:7px;padding-bottom:5px;border-bottom:1px dashed #d5dfeb;font-size:11.5px;">
+          <div style="display:flex;justify-content:space-between;gap:6px;">
+            <strong>${b.isScrap ? b.barNo : 'قضيب ' + b.barNo} (${b.capCm} سم — ${b.usedPct}%)</strong>
+            <span style="color:${remColor};font-weight:800;">متبقي: ${b.remCm} سم</span>
+          </div>
+          <div style="margin-top:3px;color:#0f2940;font-weight:700;">${groupCuts(b.cuts).join(' | ')}</div>
+        </div>`;
+      }).join('')}
+    </div>`).join('')}</div>`;
+}
+
+function render(opts = {}) {
+  const W = Math.max(20, parseFloat(winW.value) || 100);
+  const H = Math.max(20, parseFloat(winH.value) || 160);
+  const A = parseFloat(archH.value) || 0;
+  const out = buildSvgMarkup(root, W, H, A, 420, 310, 34, true);
+  svg.innerHTML = out.svg;
+
+  const sel = out.leaves.find((l) => l.n.id === selId) || out.leaves[0];
+  if (sel) {
+    selId = sel.n.id;
+    selType.textContent = names[sel.n.type];
+    selDim.textContent = `${fmt(sel.w)} × ${fmt(sel.h)} سم`;
+    if (opts.preserveFocusId !== 'selW') selW.value = fmt(sel.w);
+    if (opts.preserveFocusId !== 'selH') selH.value = fmt(sel.h);
+    t_fixed.classList.toggle('active', sel.n.type === 'fixed');
+    t_right.classList.toggle('active', sel.n.type === 'sash_right');
+    t_left.classList.toggle('active', sel.n.type === 'sash_left');
+    t_hopper.classList.toggle('active', sel.n.type === 'hopper');
+  }
+  renderSavedList();
+  renderTables();
+}
+
+loadTemplates();
+renderPresetsBar();
+if (!loadJob()) {
+  loadTemplate(0);
+}
+</script>
+
+<script>
+(function () {
+  const STORAGE_KEY = "rubaidi_v9_license";
+  const ADMIN_STORAGE_KEY = "rubaidi_v9_admin";
+  // غيّر القيمة التالية إلى نص سري طويل خاص بك قبل التسليم النهائي
+  const SECRET_SALT = "RUBAIDI_SANAA_772507747_SALT_2026_CHANGE_ME";
+  const ADMIN_TOKEN = "RUBAIDI_MASTER_772507747";
+  const YEAR_MS = 365 * 24 * 60 * 60 * 1000;
+
+  function normalizePhone(phone) {
+    let digits = (phone || "").replace(/\D/g, "");
+    if (digits.startsWith("00967")) digits = digits.slice(5);
+    else if (digits.startsWith("967") && digits.length > 9) digits = digits.slice(3);
+    return digits;
+  }
+
+  async function makeCode(phone) {
+    const clean = normalizePhone(phone);
+    if (!clean || !window.crypto || !window.crypto.subtle) return "";
+    const data = new TextEncoder().encode(clean + "|" + SECRET_SALT + "|v9");
+    const hash = await crypto.subtle.digest("SHA-256", data);
+    const hex = Array.from(new Uint8Array(hash))
+      .map(b => b.toString(16).padStart(2, "0"))
+      .join("")
+      .toUpperCase();
+    return "RB-" + hex.slice(0, 4) + "-" + hex.slice(4, 8);
+  }
+
+  function isLicenseValid(info) {
+    if (!info) return false;
+    if (info.role === "owner") return true;
+    if (!info.at || typeof info.at !== "number") return false;
+    const exp = typeof info.expiresAt === "number" ? info.expiresAt : (info.at + YEAR_MS);
+    return Date.now() <= exp;
+  }
+
+  function formatExpiry(ts) {
+    try {
+      return new Date(ts).toLocaleDateString("ar-YE", {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+      });
+    } catch (_) {
+      return new Date(ts).toISOString().slice(0, 10);
+    }
+  }
+
+  function renderLicenseBadge(info) {
+    let badge = document.getElementById("rubaidi-license-badge");
+    if (!badge) {
+      badge = document.createElement("div");
+      badge.id = "rubaidi-license-badge";
+      badge.className = "no-print";
+      badge.style.cssText =
+        "max-width:760px;margin:8px auto 0;padding:6px 12px;border-radius:10px;background:#eef4fa;border:1px solid #c6d6e6;color:#0f3d5e;font-size:11.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;";
+      const wrap = document.querySelector(".wrap");
+      if (wrap) wrap.prepend(badge);
+    }
+
+    if (info && info.role === "owner") {
+      badge.innerHTML = `
+        <span>الوضع: <b>مالك النظام (مفتوح)</b></span>
+        <button type="button" onclick="window.rubaidiResetLicense()" style="border:1px solid #cbd5e1;background:#fff;color:#0f2940;border-radius:7px;padding:3px 8px;font-size:11px;font-weight:800;cursor:pointer;">اختبار قفل الفنيين</button>
+      `;
+      return;
+    }
+
+    const exp = typeof info?.expiresAt === "number" ? info.expiresAt : ((info?.at || Date.now()) + YEAR_MS);
+    badge.innerHTML = `
+      <span>الترخيص السنوي مرتبط بالرقم: <b dir="ltr">${info?.phone || ""}</b></span>
+      <span>ينتهي في: <b>${formatExpiry(exp)}</b></span>
+    `;
+  }
+
+  function unlockUI(info) {
+    const now = Date.now();
+    const normalized = info && info.role === "owner"
+      ? { ...info, at: info.at || now }
+      : {
+          ...info,
+          at: info?.at || now,
+          expiresAt: typeof info?.expiresAt === "number" ? info.expiresAt : ((info?.at || now) + YEAR_MS)
+        };
+
+    document.body.dataset.rubaidiLicensed = "1";
+    const bar = document.getElementById("rubaidi-lock-banner");
+    if (bar) bar.remove();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+    renderLicenseBadge(normalized);
+  }
+
+  function resetLicenseForTesting() {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(ADMIN_STORAGE_KEY);
+    document.body.dataset.rubaidiLicensed = "0";
+    renderLockBanner("تم مسح الترخيص لاختبار شاشة الفنيين.");
+  }
+
+  window.rubaidiGenCode = makeCode;
+  window.rubaidiResetLicense = resetLicenseForTesting;
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("rubaidi_admin") === ADMIN_TOKEN) {
+    localStorage.setItem(ADMIN_STORAGE_KEY, "1");
+    history.replaceState({}, "", window.location.pathname);
+  }
+
+  if (localStorage.getItem(ADMIN_STORAGE_KEY) === "1") {
+    unlockUI({ phone: "772507747", code: "ADMIN", role: "owner", at: Date.now() });
+    return;
+  }
+
+  function renderLockBanner(customNotice = "") {
+    if (document.getElementById("rubaidi-lock-banner")) return;
+    const box = document.createElement("div");
+    box.id = "rubaidi-lock-banner";
+    box.style.cssText =
+      "position:fixed;inset:0;z-index:999999;background:rgba(10,20,30,.95);color:#fff;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Tahoma,sans-serif;direction:rtl;";
+    box.innerHTML = `
+      <div style="background:#ffffff;color:#111;width:100%;max-width:390px;border-radius:14px;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,.4)">
+        <div style="font-size:12px;color:#0f4c81;font-weight:bold;margin-bottom:4px">الربيدي ديلوكس للألمنيوم — صنعاء</div>
+        <h3 style="margin:0 0 6px;font-size:18px">تفعيل نسخة الفنيين (v9 — سنة)</h3>
+        <p style="margin:0 0 12px;font-size:13px;color:#444;line-height:1.55">
+          الاشتراك لمدة <b>سنة كاملة (12 شهراً)</b>. بعد التحويل عبر <b>تطبيق جيب</b>، تواصل مع الإدارة:
+          <b dir="ltr">772507747</b> <span dir="ltr">(@Rubaidi.o)</span>
+        </p>
+        <input id="lic-phone" type="tel" inputmode="numeric" placeholder="رقم جوال الورشة (مثال 77xxxxxxx)" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;font-size:14px">
+        <input id="lic-code" type="text" placeholder="كود التفعيل (مثال RB-1A2B-3C4D)" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;text-transform:uppercase;font-size:14px">
+        <button id="lic-btn" style="width:100%;padding:11px;border:0;border-radius:8px;background:#0f4c81;color:#fff;font-weight:bold;font-size:15px;cursor:pointer">تفعيل الحاسبة (سنة)</button>
+        <div id="lic-msg" style="margin-top:8px;font-size:12px;color:#b91c1c;min-height:18px">${customNotice}</div>
+      </div>
+    `;
+    document.body.appendChild(box);
+
+    document.getElementById("lic-btn").onclick = async () => {
+      const phone = normalizePhone(document.getElementById("lic-phone").value);
+      const code = document.getElementById("lic-code").value.trim().toUpperCase();
+      const msg = document.getElementById("lic-msg");
+
+      if (phone.length < 7) {
+        msg.textContent = "أدخل رقم جوال صحيحاً (7 أرقام على الأقل).";
+        return;
+      }
+      const expected = await makeCode(phone);
+      if (expected && code === expected) {
+        const now = Date.now();
+        unlockUI({ phone, code, at: now, expiresAt: now + YEAR_MS });
+      } else {
+        msg.textContent = "الكود غير مطابق لرقم الجوال. تأكد من الرقم أو تواصل مع 772507747.";
+      }
+    };
+  }
+
+  const observer = new MutationObserver(() => {
+    if (document.body.dataset.rubaidiLicensed !== "1" && !document.getElementById("rubaidi-lock-banner")) {
+      renderLockBanner();
+    }
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+  if (saved && saved.role === "owner") {
+    unlockUI(saved);
+  } else if (saved && saved.phone && saved.code) {
+    if (!isLicenseValid(saved)) {
+      localStorage.removeItem(STORAGE_KEY);
+      renderLockBanner("انتهت صلاحية التفعيل السنوي (12 شهراً). جدّد عبر تطبيق جيب على 772507747.");
+    } else {
+      makeCode(saved.phone).then(expected => {
+        if (expected && saved.code === expected) unlockUI(saved);
+        else renderLockBanner();
+      });
+    }
+  } else {
+    renderLockBanner();
+  }
+})();
+</script>
+</body>
+</html>
