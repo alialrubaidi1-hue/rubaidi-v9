@@ -46,9 +46,9 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .logo {
-      width: 38px; height: 38px; border-radius: 10px;
+      width: 36px; height: 36px; border-radius: 10px;
       background: #fff; color: var(--navy); border: 2px solid var(--gold);
-      display: grid; place-items: center; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 900; font-size: 18px;
     }
     .brand h1 { margin: 0; font-size: 14.5px; line-height: 1.2; }
     .brand small { color: #d6e6f2; font-size: 11px; display: block; }
@@ -94,14 +94,75 @@
     .row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     label { display: grid; gap: 2px; font-size: 11px; color: var(--muted); font-weight: 700; }
-    input {
+    input, select {
       width: 100%; padding: 7px 8px; border: 1.5px solid var(--line); border-radius: 8px;
       font: inherit; font-size: 13.5px; font-weight: 800; color: var(--ink); background: #fbfdff;
       text-align: center;
     }
+    input:disabled { background: #eef2f6; color: #475569; opacity: 1; }
     input.text-input { text-align: right; }
     .chk { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--navy); }
     .chk input { width: auto; }
+
+    .scrap-box {
+      border: 1px solid var(--line); border-radius: 10px; padding: 8px;
+      background: #fbfdff; display: grid; gap: 6px;
+    }
+    .scrap-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: var(--navy); }
+    .scrap-add { display: grid; grid-template-columns: 1fr 74px auto; gap: 6px; align-items: center; }
+    .scrap-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .scrap-chip {
+      background: #eef4fa; border: 1px solid #c6d6e6; color: var(--ink);
+      border-radius: 999px; padding: 3px 9px; font-size: 11.5px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .scrap-chip button {
+      border: none; background: transparent; color: var(--danger);
+      font-weight: 900; cursor: pointer; padding: 0; font-size: 12px; line-height: 1;
+    }
+
+    .parking-box {
+      background: #ffffff;
+      border: 1.5px dashed var(--navy);
+      border-radius: 10px;
+      padding: 8px;
+      display: grid;
+      gap: 6px;
+    }
+    .parking-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .parking-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .parking-item {
+      border: 1.5px solid #0f2940;
+      border-radius: 9px;
+      padding: 5px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .parking-item button {
+      border: none;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
 
     .sel-bar {
       background: var(--gold-soft); border: 1.5px solid #e7d18c; border-radius: 10px;
@@ -112,6 +173,7 @@
       border: none; border-radius: 9px; padding: 8px 12px; font: inherit;
       font-size: 12.5px; font-weight: 800; cursor: pointer;
     }
+    .btn.active { outline: 2px solid var(--gold); box-shadow: inset 0 0 0 2px #fff; }
     .btn-green { background: var(--green); color: #fff; }
     .btn-navy { background: var(--navy); color: #fff; }
     .btn-gold { background: var(--gold); color: var(--ink); }
@@ -132,71 +194,93 @@
     .bom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
     .bom-box { border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: #fbfdff; }
     .bom-box strong { display: block; margin-bottom: 6px; font-size: 13px; color: var(--navy); }
-    .note-warn {
-      background: var(--gold-soft); border: 1px solid #e7d18c; color: #5c4300;
-      border-radius: 8px; padding: 7px 9px; font-size: 11.5px; font-weight: 700;
+
+    body.sheet-open .bottom { display: none !important; }
+    .sheet-modal {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(15, 41, 64, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 8px;
+    }
+    .sheet-modal.open { display: flex; }
+    .sheet-panel {
+      background: #fff; color: var(--ink); width: 100%; max-width: 780px; max-height: 94vh;
+      border-radius: 16px; border: 2px solid var(--navy);
+      display: grid; grid-template-rows: auto 1fr; overflow: hidden;
+    }
+    .sheet-head {
+      background: var(--navy); color: #fff; padding: 10px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .sheet-body { padding: 12px; overflow: auto; display: grid; gap: 10px; }
+    .sheet-meta {
+      background: #f8fbff; border: 1px solid var(--line); border-radius: 10px;
+      padding: 8px 10px; font-size: 12px; font-weight: 700; color: var(--muted); text-align: center;
+    }
+    .sheet-saved-bar {
+      background: #f8fbff; border: 1px solid var(--line); border-radius: 10px;
+      padding: 8px 10px; display: grid; gap: 8px;
+    }
+    .sheet-saved-chip {
+      background: #fff; border: 1.5px solid var(--line); color: var(--navy);
+      border-radius: 10px; padding: 7px 9px; font-size: 11.5px; font-weight: 800;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      cursor: pointer; font-family: inherit;
+    }
+    .sheet-saved-chip .rm { font-weight: 900; color: var(--danger); cursor: pointer; padding: 0 2px; }
+    .sheet-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; }
+    .sheet-mode {
+      border: 1.5px solid var(--line); border-radius: 10px; padding: 8px;
+      background: #f8fbff; cursor: pointer; text-align: right;
+    }
+    .sheet-mode.active { border-color: var(--gold); background: var(--gold-soft); }
+    .sheet-nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #f8fbff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px;
+    }
+    .sheet-canvas {
+      background: #ffffff; border: 1.5px solid var(--line); border-radius: 12px;
+      padding: 8px; min-height: 290px; display: grid; place-items: center;
+    }
+    #shSvg { width: 100%; height: 290px; display: block; }
+    .manual-bar {
+      background: var(--gold-soft); border: 1.5px solid #e7d18c; border-radius: 10px;
+      padding: 8px 10px; display: none; gap: 8px;
+    }
+    .manual-bar.open { display: grid; }
+    .manual-bar-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 800; color: #5c4300; }
+    .manual-bar-btns { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .sheet-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sheet-rem-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      background: #f8fbff; border: 1px solid var(--line); border-radius: 10px; padding: 8px;
     }
 
     .print-header { display: none; }
-    .pdf-exporting .no-print,
-    .pdf-exporting .bottom,
-    .pdf-exporting .presets,
-    .pdf-exporting .topbar { display: none !important; }
-    .pdf-exporting .print-header {
-      display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 2px solid #0f3d5e; padding-bottom: 8px; margin-bottom: 8px;
-    }
-
     .bottom {
       position: fixed;
       bottom: calc(8px + env(safe-area-inset-bottom));
-      left: 6px;
-      right: 6px;
+      left: 6px; right: 6px;
       transform: translateY(var(--dock-y, 0px));
       touch-action: none;
       background: #0f2940;
       border: 2px solid var(--gold);
       border-radius: 14px;
       box-shadow: 0 8px 24px rgba(15, 41, 64, 0.28);
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 2px;
-      padding: 14px 4px 6px;
-      z-index: 50;
+      display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px;
+      padding: 14px 4px 6px; z-index: 50;
     }
     .dock-handle {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--gold);
-      color: var(--ink);
-      border: 1.5px solid #0f2940;
-      border-radius: 999px;
-      padding: 1px 12px;
-      font-size: 10px;
-      font-weight: 900;
-      cursor: grab;
-      user-select: none;
-      line-height: 1.3;
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: var(--ink); border: 1.5px solid #0f2940;
+      border-radius: 999px; padding: 1px 12px; font-size: 10px; font-weight: 900;
+      cursor: grab; user-select: none; line-height: 1.3;
     }
-    .dock-handle:active { cursor: grabbing; }
     .tool {
       background: transparent; color: #e6eef5; border: none; border-radius: 9px;
       padding: 6px 2px; font: inherit; font-size: 10px; font-weight: 700;
       display: grid; justify-items: center; gap: 2px; cursor: pointer;
     }
     .tool.active { background: var(--gold); color: var(--ink); }
-
-    [class*="netlify-badge"],
-    [id*="netlify-badge"],
-    a[href*="netlify.com/?utm_campaign=badge"],
-    a[href*="netlify.com/?utm_campaign=footer_badge"] {
-      display: none !important;
-      visibility: hidden !important;
-      opacity: 0 !important;
-      pointer-events: none !important;
-    }
 
     @media print {
       .no-print, .bottom, .presets, .topbar { display: none !important; }
@@ -207,22 +291,13 @@
         display: flex; justify-content: space-between; align-items: center;
         border-bottom: 2px solid #0f3d5e; padding-bottom: 8px; margin-bottom: 8px;
       }
-      #savedCard { display: block !important; }
-      #savedCard label, #savedCard button, .saved-chip .del { display: none !important; }
-      .saved-list { flex-wrap: wrap; overflow: visible; }
     }
   </style>
 </head>
 <body>
 <div class="topbar">
   <div class="brand">
-    <div class="logo" aria-label="شعار الربيدي ديلوكس">
-      <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="#0f3d5e" stroke-width="2.4">
-        <path d="M5 13L16 5l11 8v14H5V13z" />
-        <rect x="11" y="13" width="10" height="14" />
-        <line x1="16" y1="13" x2="16" y2="27" />
-      </svg>
-    </div>
+    <div class="logo">ر</div>
     <div>
       <h1>الربيدي ديلوكس للألمنيوم — صنعاء</h1>
       <small>15 قالباً قابلاً للتعديل + حصر الأعمدة والهدر | <span dir="ltr">@Rubaidi.o</span></small>
@@ -257,7 +332,10 @@
   <div class="card no-print" id="savedCard">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
       <strong style="font-size:13px;">الطيقان المحفوظة: <span id="savedCount">0 حبة</span></strong>
-      <button class="btn btn-light" style="padding:5px 9px;font-size:11.5px;" onclick="resetAll()">عميل جديد</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-navy" style="padding:5px 10px;font-size:11.5px;" onclick="openSheetModal()">تقطيف الألواح</button>
+        <button class="btn btn-light" style="padding:5px 9px;font-size:11.5px;" onclick="resetAll()">عميل جديد</button>
+      </div>
     </div>
     <label>اسم العميل
       <input id="clientName" class="text-input" type="text" placeholder="اكتب اسم العميل" oninput="onJobChange()">
@@ -317,14 +395,46 @@
 
   <div class="card no-print">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-      <strong style="font-size:13px;">فضلات الورشة المتوفرة (اختياري — أطوال بالسم مفصولة بفاصلة)</strong>
-      <button class="btn btn-light" type="button" style="padding:5px 9px;font-size:11.5px;" onclick="clearScrap()">مسح</button>
+      <strong style="font-size:13px;">فضلات الورشة المتوفرة</strong>
+      <button class="btn btn-light" type="button" style="padding:5px 9px;font-size:11.5px;" onclick="clearScrap()">مسح الكل</button>
     </div>
     <div class="row-2">
-      <label>تيوب حلق 2068 <input id="scrapTube" type="text" placeholder="مثال: 140, 85" oninput="onJobChange()"></label>
-      <label>قاطع 2999 <input id="scrapMul" type="text" placeholder="مثال: 120" oninput="onJobChange()"></label>
-      <label>درفة 2067 <input id="scrapSash" type="text" placeholder="مثال: 160, 70" oninput="onJobChange()"></label>
-      <label>بركلوز 1652 <input id="scrapBead" type="text" placeholder="مثال: 110" oninput="onJobChange()"></label>
+      <div class="scrap-box">
+        <div class="scrap-head"><span>تيوب حلق 2068</span><span id="scrapCnt_tube">0 قطعة</span></div>
+        <div class="scrap-add">
+          <input id="scrapLen_tube" type="number" min="6" step="0.5" placeholder="طول (سم)" onkeydown="if(event.key==='Enter')addScrapPiece('tube')">
+          <input id="scrapQty_tube" type="number" min="1" value="1" placeholder="عدد">
+          <button class="btn btn-navy" type="button" style="padding:7px 9px" onclick="addScrapPiece('tube')">+ إضافة</button>
+        </div>
+        <div id="scrapChips_tube" class="scrap-chips"></div>
+      </div>
+      <div class="scrap-box">
+        <div class="scrap-head"><span>قاطع 2999</span><span id="scrapCnt_mul">0 قطعة</span></div>
+        <div class="scrap-add">
+          <input id="scrapLen_mul" type="number" min="6" step="0.5" placeholder="طول (سم)" onkeydown="if(event.key==='Enter')addScrapPiece('mul')">
+          <input id="scrapQty_mul" type="number" min="1" value="1" placeholder="عدد">
+          <button class="btn btn-navy" type="button" style="padding:7px 9px" onclick="addScrapPiece('mul')">+ إضافة</button>
+        </div>
+        <div id="scrapChips_mul" class="scrap-chips"></div>
+      </div>
+      <div class="scrap-box">
+        <div class="scrap-head"><span>درفة 2067</span><span id="scrapCnt_sash">0 قطعة</span></div>
+        <div class="scrap-add">
+          <input id="scrapLen_sash" type="number" min="6" step="0.5" placeholder="طول (سم)" onkeydown="if(event.key==='Enter')addScrapPiece('sash')">
+          <input id="scrapQty_sash" type="number" min="1" value="1" placeholder="عدد">
+          <button class="btn btn-navy" type="button" style="padding:7px 9px" onclick="addScrapPiece('sash')">+ إضافة</button>
+        </div>
+        <div id="scrapChips_sash" class="scrap-chips"></div>
+      </div>
+      <div class="scrap-box">
+        <div class="scrap-head"><span>بركلوز 1652</span><span id="scrapCnt_bead">0 قطعة</span></div>
+        <div class="scrap-add">
+          <input id="scrapLen_bead" type="number" min="6" step="0.5" placeholder="طول (سم)" onkeydown="if(event.key==='Enter')addScrapPiece('bead')">
+          <input id="scrapQty_bead" type="number" min="1" value="1" placeholder="عدد">
+          <button class="btn btn-navy" type="button" style="padding:7px 9px" onclick="addScrapPiece('bead')">+ إضافة</button>
+        </div>
+        <div id="scrapChips_bead" class="scrap-chips"></div>
+      </div>
     </div>
   </div>
 
@@ -349,11 +459,116 @@
     <button class="btn btn-light" type="button" onclick="preparePrint()">طباعة / حفظ PDF</button>
     <button class="btn btn-gold" type="button" onclick="copyCutSummary()">نسخ ملخص القص</button>
     <button class="btn btn-green" type="button" onclick="shareWhatsAppSummary()">إرسال واتساب</button>
+    <button class="btn btn-navy" type="button" onclick="openSheetModal()">تقطيف الألواح</button>
+  </div>
+</div>
+
+<div id="sheetModal" class="sheet-modal no-print" onclick="if(event.target===this)closeSheetModal()">
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <strong>تقطيف ألواح الزجاج والفيبر والكلادنج واللكسان</strong>
+      <button class="btn btn-light" type="button" style="padding:4px 10px" onclick="closeSheetModal()">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="row-4">
+        <label>عرض اللوح (سم)<input id="shW" type="number" value="330" step="0.5" oninput="onSheetSizeInput()"></label>
+        <label>طول اللوح (سم)<input id="shH" type="number" value="214" step="0.5" oninput="onSheetSizeInput()"></label>
+        <label>سمك القص (سم)<input id="shKerf" type="number" value="0" min="0" step="0.05" oninput="onSheetSizeInput()"></label>
+        <label>النوع
+          <select id="shMat" onchange="onSheetMatChange()">
+            <option value="glass">زجاج</option>
+            <option value="fiber">فيبر</option>
+            <option value="cladding">كلادنج</option>
+            <option value="lexan">لكسان</option>
+          </select>
+        </label>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="font-size:12.5px;color:var(--navy)">مقاسات الألواح الجاهزة</strong>
+        <button type="button" class="btn btn-light" id="shPresetsToggleBtn" style="padding:5px 10px;font-size:11.5px;" onclick="toggleSheetPresetsBar()">إظهار مقاسات الألواح</button>
+      </div>
+
+      <div id="shPresetsWrap" style="display:none;">
+        <div class="sheet-saved-bar">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <input id="shPresetSearch" class="text-input" type="search" placeholder="ابحث عن مقاس (مثال: 330 أو 244)" oninput="renderSheetPresetsBar()" style="flex:1;min-width:170px;padding:6px 10px;font-size:12px;">
+            <input id="shPresetName" class="text-input" type="text" placeholder="اسم مقاس جديد" style="width:130px;padding:6px 8px;font-size:12px;">
+            <button class="btn btn-gold" type="button" style="padding:6px 11px;font-size:11.5px;" onclick="saveSheetPreset()">+ حفظ مقاس اللوح</button>
+          </div>
+          <div id="shSavedPresets" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:6px;width:100%;"></div>
+        </div>
+      </div>
+
+      <div class="actions" style="justify-content:space-between;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-navy" type="button" onclick="importGlassToSheet()">جلب مقاسات الزجاج</button>
+          <button class="btn btn-green" type="button" onclick="runSheetOptimizer()">قسّم الآن</button>
+          <button class="btn btn-gold" type="button" id="shManualBtn" onclick="toggleManualEdit()">تعديل يدوي</button>
+          <button class="btn btn-green" type="button" onclick="shareSheetWhatsApp()">إرسال واتساب</button>
+          <button class="btn btn-navy" type="button" onclick="shareSheetImage()">مشاركة صورة (كل الألواح)</button>
+          <button class="btn btn-light" type="button" onclick="printSheetPlan()">طباعة كل الألواح</button>
+        </div>
+        <label class="chk">
+          <input id="shAllowRotate" type="checkbox" checked onchange="onSheetSizeInput()" />
+          السماح بالتدوير
+        </label>
+      </div>
+
+      <div id="shManualBar" class="manual-bar">
+        <div class="manual-bar-top">
+          <span id="shManualInfo">وضع التعديل اليدوي مفعّل — اضغط على قطعة داخل الرسم لتحديدها.</span>
+          <button class="btn btn-light" type="button" style="padding:4px 8px;font-size:11px;" onclick="runSheetOptimizer()">إعادة توزيع تلقائي</button>
+        </div>
+        <div class="manual-bar-btns">
+          <button class="btn btn-navy" type="button" style="padding:5px 9px;font-size:11.5px;" onclick="rotateSelectedPiece()">↻ تدوير</button>
+          <button class="btn btn-light" type="button" style="padding:5px 9px;font-size:11.5px;" onclick="moveSelectedPiece(-5, 0)">← يسار 5</button>
+          <button class="btn btn-light" type="button" style="padding:5px 9px;font-size:11.5px;" onclick="moveSelectedPiece(5, 0)">يمين 5 →</button>
+          <button class="btn btn-light" type="button" style="padding:5px 9px;font-size:11.5px;" onclick="moveSelectedPiece(0, -5)">↑ أعلى 5</button>
+          <button class="btn btn-light" type="button" style="padding:5px 9px;font-size:11.5px;" onclick="moveSelectedPiece(0, 5)">↓ أسفل 5</button>
+          <button class="btn btn-gold" type="button" style="padding:5px 9px;font-size:11.5px;" onclick="moveSelectedPieceToOtherSheet(-1)">نقل للّوح السابق</button>
+          <button class="btn btn-gold" type="button" style="padding:5px 9px;font-size:11.5px;" onclick="moveSelectedPieceToOtherSheet(1)">نقل للّوح التالي</button>
+        </div>
+
+        <div class="parking-box">
+          <div class="parking-head">
+            <span>سلة الانتظار المؤقتة (<span id="shParkingCnt">0</span>)</span>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="btn btn-gold" type="button" style="padding:4px 8px;font-size:11px;" onclick="parkSelectedPiece()">⬇ إخراج للسلة</button>
+              <button class="btn btn-light" type="button" style="padding:4px 8px;font-size:11px;" onclick="parkWholeSheet()">إفراغ اللوح للسلة</button>
+              <button class="btn btn-navy" type="button" style="padding:4px 8px;font-size:11px;" onclick="returnAllParkedPieces()">↩ إرجاع الكل</button>
+            </div>
+          </div>
+          <div id="shParkingList" class="parking-list">
+            <span style="font-size:11px;color:var(--muted);">السلة فارغة — اضغط على قطعة في اللوح ثم "إخراج للسلة".</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="shMeta" class="sheet-meta">القطع المقصوصة: 0</div>
+      <div id="shModes" class="sheet-modes"></div>
+      <div class="sheet-nav">
+        <button class="btn btn-light" type="button" onclick="stepSheet(-1)">‹</button>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;">
+          <strong id="shPage" dir="ltr">0 / 0</strong>
+          <span id="shTitle" style="font-size:12.5px;font-weight:800;color:var(--navy)"></span>
+        </div>
+        <button class="btn btn-light" type="button" onclick="stepSheet(1)">›</button>
+      </div>
+      <div class="sheet-canvas">
+        <svg id="shSvg" viewBox="0 0 640 450" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div id="shParts" class="sheet-chips"></div>
+      <div class="sheet-rem-row">
+        <strong style="font-size:12.5px;color:var(--navy)">البقايا القابلة:</strong>
+        <div id="shRem" class="sheet-chips"></div>
+      </div>
+    </div>
   </div>
 </div>
 
 <div class="bottom no-print" id="bottomDock">
-  <button type="button" class="dock-handle" id="dockHandle" title="اسحب لرفع أو إنزال الشريط — نقرة مزدوجة لإعادته">⇅ اسحب</button>
+  <button type="button" class="dock-handle" id="dockHandle">⇅ اسحب</button>
   <button class="tool" onclick="undo()">↶<span>تراجع</span></button>
   <button class="tool" onclick="removeCell()">✕<span>إلغاء</span></button>
   <button class="tool" onclick="splitCell('v')">◫<span>عمودي</span></button>
@@ -365,7 +580,6 @@
 </div>
 
 <script>
-document.documentElement.dataset.host = location.hostname || '';
 const DED_TUBE = 3.75, DED_MUL = 3.5, DED_BEAD = 3.0, DED_FGW = 1.5, DED_FGH = 1.0, DED_SG = 9.0;
 const BAR_LEN_CM = 580, KERF_CM = 0.4, ARCH_BEND_EXTRA = 20;
 const TPL_KEY = 'alrubaidi_v9_templates_15';
@@ -376,6 +590,8 @@ let uid = 1, clipSeq = 1, hist = [], root = null, selId = null, boxes = {};
 let lockedSashW = 30, lockedSashH = 67, lockedBotH = 30;
 let savedItems = [], activeIdx = -1;
 let templates = [], activeTplIdx = 0;
+let scrapItems = { tube: [], mul: [], sash: [], bead: [] };
+let lastBomText = '', lastAccText = '';
 
 const fmt = (n) => Number(Number(n || 0).toFixed(1));
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -411,27 +627,43 @@ function loadTemplates() {
   } catch (_) {}
   templates = buildDefaultTemplates();
 }
-
-function saveTemplates() {
-  try { localStorage.setItem(TPL_KEY, JSON.stringify(templates)); } catch (_) {}
+function saveTemplates() { try { localStorage.setItem(TPL_KEY, JSON.stringify(templates)); } catch (_) {} }
+function normalizeScrapList(arr) {
+  return (Array.isArray(arr) ? arr : [])
+    .map((x) => ({ len: fmt(parseFloat(x.len)), qty: Math.max(1, parseInt(x.qty, 10) || 1) }))
+    .filter((x) => Number.isFinite(x.len) && x.len > 5);
 }
-
+function addScrapPiece(key) {
+  const lenEl = document.getElementById(`scrapLen_${key}`);
+  const qtyEl = document.getElementById(`scrapQty_${key}`);
+  const len = fmt(parseFloat(lenEl?.value));
+  const qty = Math.max(1, parseInt(qtyEl?.value, 10) || 1);
+  if (!Number.isFinite(len) || len <= 5) return alert('أدخل طول فضلة صحيحاً.');
+  const ex = scrapItems[key].find((item) => item.len === len);
+  if (ex) ex.qty += qty; else scrapItems[key].push({ len, qty });
+  lenEl.value = ''; qtyEl.value = '1';
+  renderScrapUI(); onJobChange();
+}
+function removeScrapPiece(key, idx) { scrapItems[key].splice(idx, 1); renderScrapUI(); onJobChange(); }
+function renderScrapUI() {
+  ['tube', 'mul', 'sash', 'bead'].forEach((key) => {
+    const list = scrapItems[key] || [];
+    const cntEl = document.getElementById(`scrapCnt_${key}`);
+    const chipsEl = document.getElementById(`scrapChips_${key}`);
+    if (cntEl) cntEl.textContent = `${list.reduce((s, x) => s + x.qty, 0)} قطعة`;
+    if (chipsEl) chipsEl.innerHTML = list.length
+      ? list.map((it, i) => `<span class="scrap-chip">${it.len} سم${it.qty > 1 ? ` ×${it.qty}` : ''}<button type="button" onclick="removeScrapPiece('${key}', ${i})">✕</button></span>`).join('')
+      : '<span style="font-size:11px;color:var(--muted)">لا توجد فضلات مضافة</span>';
+  });
+}
+function getScrapEntries(key) {
+  const out = [];
+  (scrapItems[key] || []).forEach((it) => { for (let i = 0; i < it.qty; i++) out.push({ len: it.len, isScrap: true }); });
+  return out;
+}
 function persistJob() {
-  try {
-    localStorage.setItem(JOB_KEY, JSON.stringify({
-      clientName: clientName.value || '',
-      savedItems,
-      activeIdx,
-      scrap: {
-        tube: scrapTube.value || '',
-        mul: scrapMul.value || '',
-        sash: scrapSash.value || '',
-        bead: scrapBead.value || ''
-      }
-    }));
-  } catch (_) {}
+  try { localStorage.setItem(JOB_KEY, JSON.stringify({ clientName: clientName.value || '', savedItems, activeIdx, scrapItems })); } catch (_) {}
 }
-
 function loadJob() {
   try {
     const raw = JSON.parse(localStorage.getItem(JOB_KEY) || 'null');
@@ -439,65 +671,45 @@ function loadJob() {
     clientName.value = raw.clientName || '';
     savedItems = Array.isArray(raw.savedItems) ? raw.savedItems : [];
     activeIdx = typeof raw.activeIdx === 'number' ? raw.activeIdx : -1;
-    scrapTube.value = raw.scrap?.tube || '';
-    scrapMul.value = raw.scrap?.mul || '';
-    scrapSash.value = raw.scrap?.sash || '';
-    scrapBead.value = raw.scrap?.bead || '';
-    if (savedItems.length) {
-      const idx = activeIdx >= 0 && activeIdx < savedItems.length ? activeIdx : 0;
-      loadSaved(idx);
-      return true;
+    if (raw.scrapItems) {
+      scrapItems = {
+        tube: normalizeScrapList(raw.scrapItems.tube),
+        mul: normalizeScrapList(raw.scrapItems.mul),
+        sash: normalizeScrapList(raw.scrapItems.sash),
+        bead: normalizeScrapList(raw.scrapItems.bead)
+      };
     }
+    renderScrapUI();
+    if (savedItems.length) { loadSaved(activeIdx >= 0 && activeIdx < savedItems.length ? activeIdx : 0); return true; }
   } catch (_) {}
-  return false;
+  renderScrapUI(); return false;
 }
-
-function onJobChange() {
-  renderPrintHeader();
-  renderTables();
-  persistJob();
-}
-
+function onJobChange() { renderPrintHeader(); renderTables(); persistJob(); }
 function renderPresetsBar() {
-  presetsBar.innerHTML = templates.map((t, i) =>
-    `<button class="preset ${i === activeTplIdx ? 'active' : ''}" onclick="loadTemplate(${i})">${t.name}</button>`
-  ).join('');
+  presetsBar.innerHTML = templates.map((t, i) => `<button class="preset ${i === activeTplIdx ? 'active' : ''}" onclick="loadTemplate(${i})">${t.name}</button>`).join('');
 }
-
 function loadTemplate(i) {
-  activeTplIdx = i;
-  activeIdx = -1;
+  activeTplIdx = i; activeIdx = -1;
   const t = templates[i];
   winW.value = t.W; winH.value = t.H; archH.value = t.A;
-  root = clone(t.root);
-  selId = firstLeaf(root).id;
-  renderPresetsBar();
-  render();
+  root = clone(t.root); selId = firstLeaf(root).id;
+  renderPresetsBar(); render();
 }
-
 function saveCurrentToTemplate() {
-  const t = templates[activeTplIdx];
-  if (!t) return;
+  const t = templates[activeTplIdx]; if (!t) return;
   t.W = Math.max(20, parseFloat(winW.value) || 100);
   t.H = Math.max(20, parseFloat(winH.value) || 160);
   t.A = parseFloat(archH.value) || 0;
-  t.root = clone(root);
-  saveTemplates();
+  t.root = clone(root); saveTemplates();
   alert(`تم حفظ الشكل في: ${t.name}`);
 }
-
 function resetTemplates() {
-  if (!confirm('هل تريد استعادة القوالب الافتراضية؟')) return;
-  templates = buildDefaultTemplates();
-  saveTemplates();
-  loadTemplate(0);
+  if (!confirm('استعادة القوالب الافتراضية؟')) return;
+  templates = buildDefaultTemplates(); saveTemplates(); loadTemplate(0);
 }
-
 function resetCurrentTo3Tiers() {
-  const W = Math.max(20, parseFloat(winW.value) || 100);
-  const H = Math.max(20, parseFloat(winH.value) || 160);
-  const iw = Math.max(20, W - DED_TUBE * 2);
-  const ih = Math.max(20, H - DED_TUBE * 2);
+  const W = Math.max(20, parseFloat(winW.value) || 100), H = Math.max(20, parseFloat(winH.value) || 160);
+  const iw = Math.max(20, W - DED_TUBE * 2), ih = Math.max(20, H - DED_TUBE * 2);
   const availH = Math.max(15, ih - 2 * DED_MUL);
   const bot = Math.min(availH * 0.4, Math.max(10, lockedBotH));
   const mid = Math.min(availH - bot - 8, Math.max(20, lockedSashH));
@@ -505,322 +717,128 @@ function resetCurrentTo3Tiers() {
   const availW = Math.max(15, iw - 2 * DED_MUL);
   const side = Math.min(availW * 0.4, Math.max(12, lockedSashW));
   const midW = Math.max(10, availW - 2 * side);
-
   pushHist();
-  root = {
-    id: uid++, kind: 'split', dir: 'h',
-    ratios: [top / availH, mid / availH, bot / availH],
-    children: [
-      leaf('fixed'),
-      {
-        id: uid++, kind: 'split', dir: 'v',
-        ratios: [side / availW, midW / availW, side / availW],
-        children: [leaf('sash_left'), leaf('fixed'), leaf('sash_right')]
-      },
-      leaf('fixed')
-    ]
-  };
-  selId = firstLeaf(root).id;
-  render();
+  root = { id: uid++, kind: 'split', dir: 'h', ratios: [top / availH, mid / availH, bot / availH], children: [leaf('fixed'), { id: uid++, kind: 'split', dir: 'v', ratios: [side / availW, midW / availW, side / availW], children: [leaf('sash_left'), leaf('fixed'), leaf('sash_right')] }, leaf('fixed')] };
+  selId = firstLeaf(root).id; render();
 }
-
 function renderPrintHeader() {
   const name = (clientName.value || '').trim() || 'عميل';
-  const el = document.getElementById('cutClientTitle');
-  if (el) el.textContent = name;
-  const pName = document.getElementById('printClientName');
-  const pDate = document.getElementById('printDate');
-  if (pName) pName.textContent = name;
-  if (pDate) pDate.textContent = new Date().toLocaleDateString('ar-YE');
+  if (document.getElementById('cutClientTitle')) document.getElementById('cutClientTitle').textContent = name;
+  if (document.getElementById('printClientName')) document.getElementById('printClientName').textContent = name;
+  if (document.getElementById('printDate')) document.getElementById('printDate').textContent = new Date().toLocaleDateString('ar-YE');
 }
-
-function preparePrint() {
-  renderPrintHeader();
-  try {
-    window.print();
-  } catch (_) {
-    alert('العارض الداخلي لا يدعم حفظ PDF مباشرة. افتح الملف في Chrome ثم اختر طباعة / حفظ PDF، أو استخدم زر مشاركة صورة التقرير.');
-  }
-}
+function preparePrint() { renderPrintHeader(); try { window.print(); } catch (_) { alert('افتح الصفحة في Chrome للطباعة أو استخدم مشاركة صورة التقرير.'); } }
 
 function svgToDataUrl(svgEl) {
   return new Promise((resolve) => {
     try {
-      const cloneSvg = svgEl.cloneNode(true);
-      const rect = svgEl.getBoundingClientRect();
-      const viewBox = (svgEl.getAttribute('viewBox') || '0 0 420 336').split(/\s+/).map(Number);
-      const w = Math.max(120, Math.round(rect.width || viewBox[2] || 420));
-      const h = Math.max(96, Math.round(rect.height || viewBox[3] || 336));
-
-      cloneSvg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-      cloneSvg.setAttribute('width', String(w));
-      cloneSvg.setAttribute('height', String(h));
-
-      const xml = new XMLSerializer().serializeToString(cloneSvg);
-      const svgBlob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
-      const url = URL.createObjectURL(svgBlob);
-
+      const cSvg = svgEl.cloneNode(true);
+      const r = svgEl.getBoundingClientRect();
+      const w = Math.max(120, Math.round(r.width || 420)), h = Math.max(96, Math.round(r.height || 336));
+      cSvg.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); cSvg.setAttribute('width', String(w)); cSvg.setAttribute('height', String(h));
+      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(cSvg)], { type: 'image/svg+xml;charset=utf-8' }));
       const img = new Image();
       img.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = w * 2;
-        canvas.height = h * 2;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        URL.revokeObjectURL(url);
-        resolve(canvas.toDataURL('image/png'));
+        const c = document.createElement('canvas'); c.width = w * 2; c.height = h * 2;
+        const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); resolve(c.toDataURL('image/png'));
       };
-      img.onerror = () => {
-        URL.revokeObjectURL(url);
-        resolve('');
-      };
+      img.onerror = () => { URL.revokeObjectURL(url); resolve(''); };
       img.src = url;
-    } catch (_) {
-      resolve('');
-    }
+    } catch (_) { resolve(''); }
   });
-}
-
-async function renderReportToCanvas() {
-  const client = (clientName.value || '').trim() || 'عميل';
-  const dateStr = new Date().toLocaleDateString('ar-YE');
-  const mainSvg = document.getElementById('svg');
-  const svgImgData = mainSvg ? await svgToDataUrl(mainSvg) : '';
-
-  const cutRows = Array.from(document.querySelectorAll('#cuts tbody tr')).map(tr =>
-    Array.from(tr.children).map(td => td.textContent.trim())
-  );
-  const glassRows = Array.from(document.querySelectorAll('#glass tbody tr')).map(tr =>
-    Array.from(tr.children).map(td => td.textContent.trim())
-  );
-  const bomRows = Array.from(document.querySelectorAll('#bomSection tbody tr')).map(tr =>
-    Array.from(tr.children).map(td => td.textContent.trim())
-  );
-
-  const canvas = document.createElement('canvas');
-  const W = 1240;
-  const lineH = 38;
-  const estRows = cutRows.length + glassRows.length + bomRows.length + 18;
-  const H = Math.max(1754, 460 + estRows * lineH);
-  canvas.width = W;
-  canvas.height = H;
-
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, W, H);
-
-  ctx.fillStyle = '#0f3d5e';
-  ctx.fillRect(0, 0, W, 120);
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 34px Tahoma, Arial, sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText('الربيدي ديلوكس للألمنيوم — صنعاء', W - 40, 56);
-  ctx.font = '22px Tahoma, Arial, sans-serif';
-  ctx.fillText(`العميل: ${client}   |   التاريخ: ${dateStr}`, W - 40, 96);
-  ctx.textAlign = 'left';
-  ctx.fillText('772507747  |  @Rubaidi.o', 40, 68);
-
-  let y = 160;
-
-  ctx.fillStyle = '#eef4fa';
-  ctx.fillRect(40, y, W - 80, 74);
-  ctx.strokeStyle = '#c6d6e6';
-  ctx.strokeRect(40, y, W - 80, 74);
-  ctx.fillStyle = '#0f2940';
-  ctx.font = 'bold 24px Tahoma, Arial, sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText(`إجمالي الطيقان: ${totalWinSqm.textContent}   —   إجمالي الزجاج: ${totalGlassSqm.textContent}`, W - 60, y + 46);
-  y += 104;
-
-  if (svgImgData) {
-    await new Promise((res) => {
-      const img = new Image();
-      img.onload = () => {
-        const iw = 540, ih = 432;
-        const ix = (W - iw) / 2;
-        ctx.drawImage(img, ix, y, iw, ih);
-        y += ih + 28;
-        res();
-      };
-      img.onerror = () => res();
-      img.src = svgImgData;
-    });
-  }
-
-  const drawSection = (title, headers, rows) => {
-    ctx.fillStyle = '#0f3d5e';
-    ctx.font = 'bold 26px Tahoma, Arial, sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText(title, W - 40, y);
-    y += 14;
-
-    const cols = headers.length || 1;
-    const colW = (W - 80) / cols;
-
-    ctx.fillStyle = '#eef4fa';
-    ctx.fillRect(40, y, W - 80, 44);
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.strokeRect(40, y, W - 80, 44);
-    ctx.fillStyle = '#0f3d5e';
-    ctx.font = 'bold 20px Tahoma, Arial, sans-serif';
-    headers.forEach((h, i) => {
-      ctx.fillText(h, W - 52 - i * colW, y + 29);
-    });
-    y += 44;
-
-    ctx.font = '20px Tahoma, Arial, sans-serif';
-    rows.forEach((r) => {
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(40, y, W - 80, 38);
-      ctx.strokeStyle = '#e2e8f0';
-      ctx.strokeRect(40, y, W - 80, 38);
-      ctx.fillStyle = '#0f2940';
-      r.forEach((cell, i) => {
-        ctx.fillText(String(cell || ''), W - 52 - i * colW, y + 26);
-      });
-      y += 38;
-    });
-    y += 26;
-  };
-
-  drawSection('1. جدول قص الألمنيوم', ['القطعة', 'المقاس (سم)', 'العدد'], cutRows);
-  drawSection('2. جدول مقاسات الزجاج', ['الزجاج', 'العرض', 'الارتفاع', 'العدد'], glassRows);
-  drawSection('3. حصر الأعمدة والإكسسوارات والهدر', ['البند', 'الكمية'], bomRows);
-
-  return canvas;
 }
 
 async function generateAndSharePDF() {
   const btn = document.getElementById('pdfShareBtn');
-  renderPrintHeader();
-  const originalText = btn ? btn.textContent : '';
   if (btn) { btn.disabled = true; btn.textContent = 'جاري تجهيز التقرير...'; }
-
   try {
-    const canvas = await renderReportToCanvas();
-    const rawName = (clientName.value || 'عميل').trim().replace(/[\\/:*?"<>|]+/g, '_');
-    const dateStr = new Date().toISOString().slice(0, 10);
-    const filename = `الربيدي_ديلوكس_${rawName || 'عميل'}_${dateStr}.png`;
-
-    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png', 0.95));
-    if (!blob || blob.size < 5000) {
-      alert('تعذر تجهيز صورة التقرير. جرّب زر "طباعة / حفظ PDF".');
-      return;
+    const client = (clientName.value || '').trim() || 'عميل';
+    const svgData = await svgToDataUrl(document.getElementById('svg'));
+    const rowsOf = (sel) => Array.from(document.querySelectorAll(sel)).map((tr) => Array.from(tr.children).map((td) => td.textContent.trim()));
+    const cutRows = rowsOf('#cuts tbody tr'), glassRows = rowsOf('#glass tbody tr'), bomRows = rowsOf('#bomSection tbody tr');
+    const canvas = document.createElement('canvas'); const W = 1240;
+    canvas.width = W; canvas.height = Math.max(1754, 460 + (cutRows.length + glassRows.length + bomRows.length + 18) * 38);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, canvas.height);
+    ctx.fillStyle = '#0f3d5e'; ctx.fillRect(0, 0, W, 120);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 34px Tahoma,sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText('الربيدي ديلوكس للألمنيوم — صنعاء', W - 40, 56);
+    ctx.font = '22px Tahoma,sans-serif'; ctx.fillText(`العميل: ${client}   |   ${new Date().toLocaleDateString('ar-YE')}`, W - 40, 96);
+    ctx.textAlign = 'left'; ctx.fillText('772507747  |  @Rubaidi.o', 40, 68);
+    let y = 160;
+    if (svgData) {
+      await new Promise((res) => { const img = new Image(); img.onload = () => { ctx.drawImage(img, (W - 540) / 2, y, 540, 432); y += 460; res(); }; img.onerror = res; img.src = svgData; });
     }
-
-    const file = new File([blob], filename, { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-      await navigator.share({
-        title: filename,
-        text: buildWhatsAppSummary(),
-        files: [file]
+    const drawSec = (title, headers, rows) => {
+      ctx.fillStyle = '#0f3d5e'; ctx.font = 'bold 26px Tahoma,sans-serif'; ctx.textAlign = 'right'; ctx.fillText(title, W - 40, y); y += 14;
+      const colW = (W - 80) / headers.length;
+      ctx.fillStyle = '#eef4fa'; ctx.fillRect(40, y, W - 80, 44); ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(40, y, W - 80, 44);
+      ctx.fillStyle = '#0f3d5e'; ctx.font = 'bold 20px Tahoma,sans-serif';
+      headers.forEach((h, i) => ctx.fillText(h, W - 52 - i * colW, y + 29)); y += 44;
+      ctx.font = '20px Tahoma,sans-serif';
+      rows.forEach((r) => {
+        ctx.fillStyle = '#fff'; ctx.fillRect(40, y, W - 80, 38); ctx.strokeStyle = '#e2e8f0'; ctx.strokeRect(40, y, W - 80, 38);
+        ctx.fillStyle = '#0f2940'; r.forEach((cell, i) => ctx.fillText(String(cell || ''), W - 52 - i * colW, y + 26)); y += 38;
       });
+      y += 26;
+    };
+    drawSec('1. جدول قص الألمنيوم', ['القطعة', 'المقاس (سم)', 'العدد'], cutRows);
+    drawSec('2. جدول مقاسات الزجاج', ['الزجاج', 'العرض', 'الارتفاع', 'العدد'], glassRows);
+    drawSec('3. حصر الأعمدة والإكسسوارات والهدر', ['البند', 'الكمية'], bomRows);
+    const blob = await new Promise((res) => canvas.toBlob(res, 'image/png', 0.95));
+    const file = new File([blob], `الربيدي_ديلوكس_${client}.png`, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      await navigator.share({ title: file.name, text: buildWhatsAppSummary(), files: [file] });
       return;
     }
-
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
-    alert('تم تنزيل صورة التقرير بنجاح. يمكنك إرسالها مباشرة في واتساب.');
-  } catch (err) {
-    console.error(err);
-    alert('حدث خطأ أثناء تجهيز التقرير: ' + (err?.message || 'غير معروف'));
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = originalText || 'مشاركة صورة التقرير'; }
+    if (btn) { btn.disabled = false; btn.textContent = 'مشاركة صورة التقرير'; }
   }
 }
 
 async function copyCutSummary() {
   const client = (clientName.value || '').trim() || 'عميل';
-  const rows = Array.from(document.querySelectorAll('#cuts tbody tr'))
-    .map((tr) => Array.from(tr.children).map((td) => td.textContent.trim()).join(' | '))
-    .join('\n');
-
-  const msg = [
-    'الربيدي ديلوكس للألمنيوم — صنعاء',
-    `جدول قص الألمنيوم — العميل: ${client}`,
-    rows || 'لا توجد بيانات قص محفوظة.',
-    'تواصل: 772507747 / 00967772507747 | @Rubaidi.o'
-  ].join('\n');
-
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(msg);
-      alert('تم نسخ ملخص القص إلى الحافظة.');
-      return;
-    }
-  } catch (_) {}
-
-  alert('تعذر النسخ التلقائي في هذا العارض؛ استخدم زر إرسال واتساب أو افتح الصفحة في Chrome.');
+  const rows = Array.from(document.querySelectorAll('#cuts tbody tr')).map((tr) => Array.from(tr.children).map((td) => td.textContent.trim()).join(' | ')).join('\n');
+  const msg = ['الربيدي ديلوكس للألمنيوم — صنعاء', `جدول قص الألمنيوم — العميل: ${client}`, rows || 'لا توجد بيانات.', '772507747 | @Rubaidi.o'].join('\n');
+  try { await navigator.clipboard?.writeText(msg); alert('تم نسخ ملخص القص.'); } catch (_) { alert(msg); }
 }
 
 function buildWhatsAppSummary() {
   const client = (clientName.value || '').trim() || 'عميل';
   const list = savedItems.length ? savedItems : [makeCurrentSnapshot()];
   const totalQty = list.reduce((s, x) => s + x.qty, 0);
-  const bomRows = Array.from(document.querySelectorAll('#bomSection tbody tr'))
-    .map((tr) => Array.from(tr.children).map((td) => td.textContent.trim()).join(' | '))
-    .join('\n');
-
   return [
     'الربيدي ديلوكس للألمنيوم — صنعاء',
     `العميل: ${client} | الطيقان: ${totalQty} حبة`,
     `المساحات: ${totalWinSqm.textContent} | الزجاج: ${totalGlassSqm.textContent}`,
-    bomRows,
-    'تواصل: 772507747 / 00967772507747 | @Rubaidi.o'
-  ].join('\n');
+    '--- الأعمدة والهدر ---',
+    lastBomText,
+    '--- الإكسسوارات والربل ---',
+    lastAccText,
+    'تواصل: 772507747 | @Rubaidi.o'
+  ].filter(Boolean).join('\n');
 }
 
 async function shareWhatsAppSummary() {
   const msg = buildWhatsAppSummary();
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(msg);
-    }
-  } catch (_) {}
-
-  if (navigator.share) {
-    try {
-      await navigator.share({ text: msg });
-      return;
-    } catch (_) {}
-  }
-
-  alert('تم نسخ ملخص الواتساب إلى الحافظة. افتح واتساب والصقه في المحادثة.');
+  try { await navigator.clipboard?.writeText(msg); } catch (_) {}
+  if (navigator.share) { try { await navigator.share({ text: msg }); return; } catch (_) {} }
+  alert('تم نسخ ملخص الواتساب.');
 }
 
 function find(n, id, p = null, i = -1) {
   if (!n) return null;
   if (n.id === id) return { n, p, i };
-  if (n.children) for (let k = 0; k < n.children.length; k++) {
-    const r = find(n.children[k], id, n, k);
-    if (r) return r;
-  }
+  if (n.children) for (let k = 0; k < n.children.length; k++) { const r = find(n.children[k], id, n, k); if (r) return r; }
   return null;
 }
 const firstLeaf = (n) => (!n || n.kind === 'leaf') ? n : firstLeaf(n.children[0]);
-
 function pushHist() { hist.push(clone(root)); if (hist.length > 25) hist.shift(); }
-function undo() {
-  if (!hist.length) return;
-  root = hist.pop();
-  if (!find(root, selId)) selId = firstLeaf(root)?.id ?? null;
-  render();
-}
-
-function containsSash(n) {
-  if (!n) return false;
-  if (n.kind === 'leaf') return n.type !== 'fixed';
-  return (n.children || []).some(containsSash);
-}
-
+function undo() { if (!hist.length) return; root = hist.pop(); if (!find(root, selId)) selId = firstLeaf(root)?.id ?? null; render(); }
+function containsSash(n) { return !n ? false : n.kind === 'leaf' ? n.type !== 'fixed' : (n.children || []).some(containsSash); }
 function onDimChange() {
   if (lockSashChk.checked) {
     const iw = Math.max(20, parseFloat(winW.value) || 100) - DED_TUBE * 2;
@@ -829,362 +847,153 @@ function onDimChange() {
   }
   render();
 }
-
 function applyLockedToTree(node, w, h, isRoot) {
   if (!node || node.kind !== 'split') return;
-  const n = node.children.length;
-  const avail = (node.dir === 'v' ? w : h) - (n - 1) * DED_MUL;
+  const n = node.children.length, avail = (node.dir === 'v' ? w : h) - (n - 1) * DED_MUL;
   if (avail <= 20) return;
-
   if (node.dir === 'h' && isRoot && n === 3) {
-    const bot = Math.min(avail * 0.45, Math.max(10, lockedBotH));
-    const mid = Math.min(avail - bot - 8, Math.max(15, lockedSashH));
-    const top = Math.max(8, avail - bot - mid);
-    node.ratios = [top / avail, mid / avail, bot / avail];
-  } else if (node.dir === 'h' && isRoot && n === 2) {
-    const bot = Math.min(avail * 0.45, Math.max(10, lockedBotH));
-    const top = Math.max(10, avail - bot);
-    node.ratios = [top / avail, bot / avail];
+    const bot = Math.min(avail * 0.45, Math.max(10, lockedBotH)), mid = Math.min(avail - bot - 8, Math.max(15, lockedSashH));
+    node.ratios = [Math.max(8, avail - bot - mid) / avail, mid / avail, bot / avail];
   } else if (node.dir === 'v') {
-    const hasSash = node.children.map(containsSash);
-    const sCnt = hasSash.filter(Boolean).length;
-    const fCnt = n - sCnt;
+    const hasSash = node.children.map(containsSash), sCnt = hasSash.filter(Boolean).length, fCnt = n - sCnt;
     if (sCnt > 0 && fCnt > 0 && lockedSashW * sCnt < avail - 10) {
       const perF = (avail - lockedSashW * sCnt) / fCnt;
       node.ratios = hasSash.map((isS) => (isS ? lockedSashW : perF) / avail);
     }
   }
-
   const s = node.ratios.reduce((a, b) => a + b, 0) || 1;
-  node.children.forEach((ch, i) => {
-    const cw = node.dir === 'v' ? avail * (node.ratios[i] / s) : w;
-    const chH = node.dir === 'h' ? avail * (node.ratios[i] / s) : h;
-    applyLockedToTree(ch, cw, chH, false);
-  });
+  node.children.forEach((ch, i) => applyLockedToTree(ch, node.dir === 'v' ? avail * (node.ratios[i] / s) : w, node.dir === 'h' ? avail * (node.ratios[i] / s) : h, false));
 }
-
 function splitCell(dir) {
-  const f = find(root, selId);
-  if (!f || f.n.kind !== 'leaf') return;
+  const f = find(root, selId); if (!f || f.n.kind !== 'leaf') return;
   pushHist();
   const a = leaf(f.n.type), b = leaf('fixed');
   const sp = { id: uid++, kind: 'split', dir, ratios: [0.5, 0.5], children: [a, b] };
   if (!f.p) root = sp; else f.p.children[f.i] = sp;
-  selId = a.id;
-  render();
+  selId = a.id; render();
 }
-
 function removeCell() {
-  const f = find(root, selId);
-  if (!f || !f.p) return;
-  pushHist();
-  f.p.children.splice(f.i, 1); f.p.ratios.splice(f.i, 1);
+  const f = find(root, selId); if (!f || !f.p) return;
+  pushHist(); f.p.children.splice(f.i, 1); f.p.ratios.splice(f.i, 1);
   if (f.p.children.length === 1) {
     const rem = f.p.children[0], pf = find(root, f.p.id);
     if (!pf?.p) root = rem; else pf.p.children[pf.i] = rem;
     selId = firstLeaf(rem).id;
   } else {
     const s = f.p.ratios.reduce((x, y) => x + y, 0) || 1;
-    f.p.ratios = f.p.ratios.map((x) => x / s);
-    selId = firstLeaf(f.p.children[0]).id;
+    f.p.ratios = f.p.ratios.map((x) => x / s); selId = firstLeaf(f.p.children[0]).id;
   }
   render();
 }
-
-function setType(type) {
-  const f = find(root, selId);
-  if (!f || f.n.kind !== 'leaf') return;
-  pushHist(); f.n.type = type; render();
-}
-
+function setType(type) { const f = find(root, selId); if (!f || f.n.kind !== 'leaf') return; pushHist(); f.n.type = type; render(); }
 function resizeCell(axis, isLive = false) {
-  const input = axis === 'w' ? selW : selH;
-  const val = parseFloat(input.value);
+  const input = axis === 'w' ? selW : selH, val = parseFloat(input.value);
   if (!Number.isFinite(val) || val <= 5) return;
-
   const fLeaf = find(root, selId);
   if (fLeaf?.n) {
-    if (fLeaf.n.type !== 'fixed') {
-      if (axis === 'w') lockedSashW = val;
-      else lockedSashH = val;
-    } else if (axis === 'h' && fLeaf.p === root && fLeaf.i === root.children.length - 1) {
-      lockedBotH = val;
-    }
+    if (fLeaf.n.type !== 'fixed') { if (axis === 'w') lockedSashW = val; else lockedSashH = val; }
+    else if (axis === 'h' && fLeaf.p === root && fLeaf.i === root.children.length - 1) lockedBotH = val;
   }
-
   const targetDir = axis === 'w' ? 'v' : 'h';
   let cur = selId;
   while (cur) {
-    const f = find(root, cur);
-    if (!f || !f.p) return;
+    const f = find(root, cur); if (!f || !f.p) return;
     if (f.p.dir === targetDir) {
-      const box = boxes[f.p.id];
-      if (!box) return;
-      const n = f.p.children.length;
-      const avail = (axis === 'w' ? box.w : box.h) - (n - 1) * DED_MUL;
+      const box = boxes[f.p.id]; if (!box) return;
+      const n = f.p.children.length, avail = (axis === 'w' ? box.w : box.h) - (n - 1) * DED_MUL;
       if (avail <= 20) return;
       const nr = Math.min(0.85, Math.max(0.08, val / avail));
       pushHist();
-      if (axis === 'w' && n === 3 && (f.i === 0 || f.i === 2)) {
-        const sideR = Math.min(0.42, Math.max(0.1, nr));
-        const midR = Math.max(0.16, 1 - 2 * sideR);
-        const norm = 2 * sideR + midR;
-        f.p.ratios = [sideR / norm, midR / norm, sideR / norm];
-      } else {
-        const rem = 1 - nr;
-        const others = f.p.ratios.map((_, idx) => idx).filter((idx) => idx !== f.i);
-        const oSum = others.reduce((s, idx) => s + (f.p.ratios[idx] || 0), 0);
-        f.p.ratios = f.p.ratios.map((r, idx) => idx === f.i ? nr : (oSum > 0 ? (r / oSum) * rem : rem / others.length));
-      }
+      const rem = 1 - nr, others = f.p.ratios.map((_, idx) => idx).filter((idx) => idx !== f.i);
+      const oSum = others.reduce((s, idx) => s + (f.p.ratios[idx] || 0), 0);
+      f.p.ratios = f.p.ratios.map((r, idx) => idx === f.i ? nr : (oSum > 0 ? (r / oSum) * rem : rem / others.length));
       render({ preserveFocusId: isLive ? input.id : null });
       return;
     }
     cur = f.p.id;
   }
 }
-
 function layout(n, x, y, w, h, muls, leaves) {
   boxes[n.id] = { x, y, w, h };
   if (n.kind === 'leaf') { leaves.push({ n, x, y, w, h }); return; }
   const c = n.children.length, s = n.ratios.reduce((a, b) => a + b, 0) || 1, mt = (c - 1) * DED_MUL;
   if (n.dir === 'v') {
     const aw = Math.max(5, w - mt); let cx = x;
-    for (let i = 0; i < c; i++) {
-      const cw = aw * (n.ratios[i] / s);
-      layout(n.children[i], cx, y, cw, h, muls, leaves); cx += cw;
-      if (i < c - 1) { muls.push({ dir: 'v', len: h, x: cx, y, w: DED_MUL, h }); cx += DED_MUL; }
-    }
+    for (let i = 0; i < c; i++) { const cw = aw * (n.ratios[i] / s); layout(n.children[i], cx, y, cw, h, muls, leaves); cx += cw; if (i < c - 1) { muls.push({ dir: 'v', len: h, x: cx, y, w: DED_MUL, h }); cx += DED_MUL; } }
   } else {
     const ah = Math.max(5, h - mt); let cy = y;
-    for (let i = 0; i < c; i++) {
-      const ch = ah * (n.ratios[i] / s);
-      layout(n.children[i], x, cy, w, ch, muls, leaves); cy += ch;
-      if (i < c - 1) { muls.push({ dir: 'h', len: w, x, y: cy, w, h: DED_MUL }); cy += DED_MUL; }
-    }
+    for (let i = 0; i < c; i++) { const ch = ah * (n.ratios[i] / s); layout(n.children[i], x, cy, w, ch, muls, leaves); cy += ch; if (i < c - 1) { muls.push({ dir: 'h', len: w, x, y: cy, w, h: DED_MUL }); cy += DED_MUL; } }
   }
 }
-
 function buildSvgMarkup(tree, W, H, A, vw, vh, pad, interactive = false) {
   const hasArch = A > 0 && A < H, rise = hasArch ? (H - A) : 0;
   const iw = Math.max(10, W - DED_TUBE * 2), ih = Math.max(10, H - DED_TUBE * 2);
   const muls = [], leaves = [];
   layout(tree, DED_TUBE, DED_TUBE, iw, ih, muls, leaves);
-
-  const padLeft = interactive ? pad + 10 : pad;
-  const padRight = interactive ? pad + 6 : pad;
-  const padBottom = interactive ? pad + 18 : pad;
+  const padLeft = interactive ? pad + 10 : pad, padRight = interactive ? pad + 6 : pad, padBottom = interactive ? pad + 18 : pad;
   const sc = Math.min((vw - padLeft - padRight) / W, (vh - pad - padBottom) / H);
   const dw = W * sc, dh = H * sc, ox = padLeft + (vw - padLeft - padRight - dw) / 2, oy = pad + (vh - pad - padBottom - dh) / 2;
-  const risePx = hasArch ? Math.max(8, rise * sc) : 0;
-  const ay = oy + risePx, rx = dw / 2;
-  const tubePx = Math.max(2.5, DED_TUBE * sc);
-  const inX = ox + tubePx, inW = Math.max(4, iw * sc), inRx = Math.max(2, inW / 2);
-  const inRise = hasArch ? Math.max(5, risePx - tubePx * 0.65) : 0;
-  const inAy = hasArch ? ay : (oy + tubePx);
+  const risePx = hasArch ? Math.max(8, rise * sc) : 0, ay = oy + risePx, rx = dw / 2;
+  const tubePx = Math.max(2.5, DED_TUBE * sc), inX = ox + tubePx, inW = Math.max(4, iw * sc), inRx = Math.max(2, inW / 2);
+  const inRise = hasArch ? Math.max(5, risePx - tubePx * 0.65) : 0, inAy = hasArch ? ay : (oy + tubePx);
   const clipId = `archClip_${clipSeq++}`;
-
-  const archPathD = hasArch
-    ? `M ${inX} ${inAy} A ${inRx} ${inRise} 0 0 1 ${inX + inW} ${inAy} L ${inX + inW} ${oy + dh - tubePx} L ${inX} ${oy + dh - tubePx} Z`
-    : `M ${inX} ${inAy} L ${inX + inW} ${inAy} L ${inX + inW} ${oy + dh - tubePx} L ${inX} ${oy + dh - tubePx} Z`;
-
+  const archPathD = hasArch ? `M ${inX} ${inAy} A ${inRx} ${inRise} 0 0 1 ${inX + inW} ${inAy} L ${inX + inW} ${oy + dh - tubePx} L ${inX} ${oy + dh - tubePx} Z` : `M ${inX} ${inAy} L ${inX + inW} ${inAy} L ${inX + inW} ${oy + dh - tubePx} L ${inX} ${oy + dh - tubePx} Z`;
   let s = `<defs><clipPath id="${clipId}"><path d="${archPathD}"/></clipPath></defs>`;
-  if (hasArch) {
-    s += `<path d="M ${ox} ${ay} A ${rx} ${risePx} 0 0 1 ${ox + dw} ${ay} L ${ox + dw} ${oy + dh} L ${ox} ${oy + dh} Z" fill="#17202a" stroke="#0f2940" stroke-width="1.5"/>`;
-    s += `<path d="${archPathD}" fill="#fff"/>`;
-  } else {
-    s += `<rect x="${ox}" y="${oy}" width="${dw}" height="${dh}" fill="#17202a" rx="2"/>`;
-    s += `<rect x="${inX}" y="${inAy}" width="${inW}" height="${Math.max(4, ih * sc)}" fill="#fff"/>`;
-  }
-
+  if (hasArch) { s += `<path d="M ${ox} ${ay} A ${rx} ${risePx} 0 0 1 ${ox + dw} ${ay} L ${ox + dw} ${oy + dh} L ${ox} ${oy + dh} Z" fill="#17202a"/><path d="${archPathD}" fill="#fff"/>`; }
+  else { s += `<rect x="${ox}" y="${oy}" width="${dw}" height="${dh}" fill="#17202a" rx="2"/><rect x="${inX}" y="${inAy}" width="${inW}" height="${Math.max(4, ih * sc)}" fill="#fff"/>`; }
   s += `<g clip-path="url(#${clipId})">`;
   muls.forEach((m) => s += `<rect x="${ox + m.x * sc}" y="${oy + m.y * sc}" width="${Math.max(1.5, m.w * sc)}" height="${Math.max(1.5, m.h * sc)}" fill="#1f2d3d"/>`);
   leaves.forEach((l) => {
-    const lx = ox + l.x * sc, ly = oy + l.y * sc, lw = l.w * sc, lh = l.h * sc;
-    const active = interactive && l.n.id === selId;
-    const col = active ? '#d92d20' : '#475569';
-    s += `<g ${interactive ? `onclick="selId=${l.n.id};render()" style="cursor:pointer;"` : ''}>`;
-    s += `<rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" fill="${l.n.type === 'fixed' ? '#f4f8fc' : '#dceefa'}" stroke="${active ? '#d92d20' : '#334155'}" stroke-width="${active ? 3 : 1}"/>`;
-    if (l.n.type === 'sash_right') s += `<polyline points="${lx+lw},${ly+1} ${lx+3},${ly+lh/2} ${lx+lw},${ly+lh-1}" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>`;
-    if (l.n.type === 'sash_left')  s += `<polyline points="${lx},${ly+1} ${lx+lw-3},${ly+lh/2} ${lx},${ly+lh-1}" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>`;
-    if (l.n.type === 'hopper')     s += `<polyline points="${lx+1},${ly+lh-1} ${lx+lw/2},${ly+3} ${lx+lw-1},${ly+lh-1}" fill="none" stroke="#0f6cbd" stroke-width="1.2" stroke-dasharray="3,2"/>`;
-    if (interactive && lw > 24 && lh > 22) {
-      s += `<text x="${lx+lw/2}" y="${ly+lh/2-3}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f2940">${names[l.n.type]}</text>`;
-      s += `<text x="${lx+lw/2}" y="${ly+lh/2+9}" text-anchor="middle" font-size="8.5" font-weight="700" fill="${col}">${fmt(l.w)}×${fmt(l.h)}</text>`;
-    }
+    const lx = ox + l.x * sc, ly = oy + l.y * sc, lw = l.w * sc, lh = l.h * sc, active = interactive && l.n.id === selId;
+    s += `<g ${interactive ? `onclick="selId=${l.n.id};render()" style="cursor:pointer;"` : ''}><rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" fill="${l.n.type === 'fixed' ? '#f4f8fc' : '#dceefa'}" stroke="${active ? '#d92d20' : '#334155'}" stroke-width="${active ? 3 : 1}"/>`;
+    if (interactive && lw > 24 && lh > 22) s += `<text x="${lx+lw/2}" y="${ly+lh/2+4}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f2940">${names[l.n.type]}</text>`;
     s += `</g>`;
   });
   s += `</g>`;
-
-  if (hasArch) {
-    s += `<path d="M ${inX} ${inAy} A ${inRx} ${inRise} 0 0 1 ${inX + inW} ${inAy}" fill="none" stroke="#1f2d3d" stroke-width="2"/>`;
-  }
-
-  if (interactive) {
-    s += `<text x="${ox + dw/2}" y="${oy + dh + 24}" text-anchor="middle" font-size="12" font-weight="800" fill="#0f3d5e">${fmt(W)} سم</text>`;
-    s += `<text x="${ox - 16}" y="${oy + dh/2}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f3d5e" transform="rotate(-90 ${ox - 16} ${oy + dh/2})">${hasArch ? 'جالس ' + fmt(A) : fmt(H)} سم</text>`;
-  }
   return { svg: s, muls, leaves };
 }
-
-function makeCurrentSnapshot() {
-  return {
-    W: Math.max(20, parseFloat(winW.value) || 100),
-    H: Math.max(20, parseFloat(winH.value) || 160),
-    A: parseFloat(archH.value) || 0,
-    qty: Math.max(1, parseInt(winQty.value, 10) || 1),
-    root: clone(root)
-  };
-}
-
-function saveNewWindow() {
-  savedItems.push(makeCurrentSnapshot());
-  activeIdx = savedItems.length - 1;
-  renderSavedList();
-  renderTables();
-  persistJob();
-}
-
-function updateSelectedWindow() {
-  if (activeIdx >= 0 && savedItems[activeIdx]) {
-    savedItems[activeIdx] = makeCurrentSnapshot();
-    renderSavedList();
-    renderTables();
-    persistJob();
-  } else {
-    saveNewWindow();
-  }
-}
-
-function loadSaved(idx) {
-  const it = savedItems[idx];
-  if (!it) return;
-  activeIdx = idx;
-  winW.value = it.W; winH.value = it.H; archH.value = it.A; winQty.value = it.qty;
-  root = clone(it.root);
-  selId = firstLeaf(root).id;
-  render();
-  persistJob();
-}
-
-function deleteSaved(idx, ev) {
-  ev.stopPropagation();
-  savedItems.splice(idx, 1);
-  if (activeIdx >= savedItems.length) activeIdx = savedItems.length - 1;
-  renderSavedList();
-  renderTables();
-  persistJob();
-}
-
-function resetAll() {
-  savedItems = []; activeIdx = -1;
-  clientName.value = '';
-  try { localStorage.removeItem(JOB_KEY); } catch (_) {}
-  renderPrintHeader();
-  renderSavedList();
-  loadTemplate(0);
-}
-
-function clearScrap() {
-  scrapTube.value = ''; scrapMul.value = ''; scrapSash.value = ''; scrapBead.value = '';
-  onJobChange();
-}
-
+function makeCurrentSnapshot() { return { W: Math.max(20, parseFloat(winW.value) || 100), H: Math.max(20, parseFloat(winH.value) || 160), A: parseFloat(archH.value) || 0, qty: Math.max(1, parseInt(winQty.value, 10) || 1), root: clone(root) }; }
+function saveNewWindow() { savedItems.push(makeCurrentSnapshot()); activeIdx = savedItems.length - 1; renderSavedList(); renderTables(); persistJob(); }
+function updateSelectedWindow() { if (activeIdx >= 0 && savedItems[activeIdx]) { savedItems[activeIdx] = makeCurrentSnapshot(); renderSavedList(); renderTables(); persistJob(); } else saveNewWindow(); }
+function loadSaved(idx) { const it = savedItems[idx]; if (!it) return; activeIdx = idx; winW.value = it.W; winH.value = it.H; archH.value = it.A; winQty.value = it.qty; root = clone(it.root); selId = firstLeaf(root).id; render(); persistJob(); }
+function deleteSaved(idx, ev) { ev.stopPropagation(); savedItems.splice(idx, 1); if (activeIdx >= savedItems.length) activeIdx = savedItems.length - 1; renderSavedList(); renderTables(); persistJob(); }
+function resetAll() { savedItems = []; activeIdx = -1; clientName.value = ''; scrapItems = { tube: [], mul: [], sash: [], bead: [] }; renderScrapUI(); try { localStorage.removeItem(JOB_KEY); } catch (_) {} renderPrintHeader(); renderSavedList(); loadTemplate(0); }
+function clearScrap() { scrapItems = { tube: [], mul: [], sash: [], bead: [] }; renderScrapUI(); onJobChange(); }
 function renderSavedList() {
   savedCount.textContent = savedItems.reduce((s, x) => s + x.qty, 0) + ' حبة';
-  savedList.innerHTML = savedItems.map((it, i) => {
-    const thumb = buildSvgMarkup(it.root, it.W, it.H, it.A, 64, 52, 4, false).svg;
-    return `<div class="saved-chip ${i === activeIdx ? 'active' : ''}" onclick="loadSaved(${i})">
-      <span class="del" onclick="deleteSaved(${i}, event)">✕</span>
-      <svg viewBox="0 0 64 52">${thumb}</svg>
-      <div class="meta">${fmt(it.W)}×${fmt(it.H)} ${it.A > 0 ? `(ج ${fmt(it.A)})` : ''}<br>عدد: ${it.qty}</div>
-    </div>`;
-  }).join('');
+  savedList.innerHTML = savedItems.map((it, i) => `<div class="saved-chip ${i === activeIdx ? 'active' : ''}" onclick="loadSaved(${i})"><span class="del" onclick="deleteSaved(${i}, event)">✕</span><svg viewBox="0 0 64 52">${buildSvgMarkup(it.root, it.W, it.H, it.A, 64, 52, 4, false).svg}</svg><div class="meta">${fmt(it.W)}×${fmt(it.H)}<br>عدد: ${it.qty}</div></div>`).join('');
 }
-
 function addCut(map, code, part, len, qty) {
-  const cleanLen = fmt(len);
-  const key = `${code}|${part}|${cleanLen}`;
+  const cleanLen = fmt(len), key = `${code}|${part}|${cleanLen}`;
   if (!map.has(key)) map.set(key, { code, part, k: `${code} ${part}`, len: cleanLen, c: 0 });
   map.get(key).c += qty;
 }
-
-function parseScrapLengths(raw) {
-  return String(raw || '').split(/[،,;\s]+/).map((v) => parseFloat(v)).filter((n) => Number.isFinite(n) && n > 5).map((len) => ({ len, isScrap: true }));
-}
-
 function barsNeeded(entries, scrapEntries = []) {
   const valid = entries.filter((x) => x.len > 0).sort((a, b) => b.len - a.len);
-  const scrapBins = scrapEntries
-    .sort((a, b) => b.len - a.len)
-    .map((s, i) => ({ isScrap: true, barNo: `فضلة ${i + 1}`, capCm: s.len, cuts: [], used: 0 }));
-  const newBins = [];
-  const totalCm = valid.reduce((s, x) => s + x.len, 0);
-
-  const pickBestBin = (bins, need) => {
-    let bestIdx = -1;
-    let bestRem = Infinity;
-    for (let i = 0; i < bins.length; i++) {
-      const remAfter = bins[i].capCm - (bins[i].used + need);
-      if (remAfter >= -0.05 && remAfter < bestRem) {
-        bestRem = remAfter;
-        bestIdx = i;
-      }
-    }
-    return bestIdx;
-  };
-
+  const scrapBins = scrapEntries.sort((a, b) => b.len - a.len).map((s, i) => ({ isScrap: true, barNo: `فضلة ${i + 1}`, capCm: s.len, cuts: [], used: 0 }));
+  const newBins = [], totalCm = valid.reduce((s, x) => s + x.len, 0);
+  const pick = (bins, need) => { let bi = -1, br = Infinity; for (let i = 0; i < bins.length; i++) { const r = bins[i].capCm - (bins[i].used + need); if (r >= -0.05 && r < br) { br = r; bi = i; } } return bi; };
   for (const item of valid) {
     const need = Math.min(BAR_LEN_CM, item.len + KERF_CM);
-    const sIdx = pickBestBin(scrapBins, need);
-    if (sIdx >= 0) {
-      scrapBins[sIdx].cuts.push(item);
-      scrapBins[sIdx].used += need;
-      continue;
-    }
-    const nIdx = pickBestBin(newBins, need);
-    if (nIdx >= 0) {
-      newBins[nIdx].cuts.push(item);
-      newBins[nIdx].used += need;
-    } else {
-      newBins.push({ isScrap: false, barNo: newBins.length + 1, capCm: BAR_LEN_CM, cuts: [item], used: need });
-    }
+    const si = pick(scrapBins, need); if (si >= 0) { scrapBins[si].cuts.push(item); scrapBins[si].used += need; continue; }
+    const ni = pick(newBins, need); if (ni >= 0) { newBins[ni].cuts.push(item); newBins[ni].used += need; } else newBins.push({ isScrap: false, barNo: newBins.length + 1, capCm: BAR_LEN_CM, cuts: [item], used: need });
   }
-
-  const usedScrap = scrapBins.filter((b) => b.cuts.length > 0);
-  const rawStockCm = newBins.length * BAR_LEN_CM;
+  const usedScrap = scrapBins.filter((b) => b.cuts.length > 0), rawStockCm = newBins.length * BAR_LEN_CM;
   const wastePct = rawStockCm > 0 ? (((rawStockCm - totalCm) / rawStockCm) * 100).toFixed(1) : '0.0';
-  const plan = [...usedScrap, ...newBins].map((b) => {
-    const remCm = fmt(Math.max(0, b.capCm - b.used));
-    const usedPct = Math.min(100, Math.round((Math.min(b.capCm, b.used) / b.capCm) * 100));
-    return { ...b, remCm, usedPct };
-  });
-  return { bars: newBins.length, scrapUsed: usedScrap.length, totalCm, wastePct, plan };
+  return { bars: newBins.length, scrapUsed: usedScrap.length, totalCm, wastePct };
 }
-
-function groupCuts(cuts) {
-  const m = new Map();
-  cuts.forEach((c) => {
-    const k = String(c.len);
-    m.set(k, (m.get(k) || 0) + 1);
-  });
-  return Array.from(m.entries()).map(([len, cnt]) => cnt > 1 ? `${len}×${cnt}` : `${len}`);
-}
-
 function renderTables() {
   renderPrintHeader();
   const list = savedItems.length ? savedItems : [makeCurrentSnapshot()];
   const cutMap = new Map(), glassMap = new Map();
-  let winSqm = 0, glassSqm = 0, totalWins = 0, totalSashes = 0, totalHoppers = 0, totalBeadCorners = 0, totalMuls = 0;
-
+  let winSqm = 0, glassSqm = 0, totalWins = 0, totalSashes = 0, totalHoppers = 0, totalBeadCorners = 0;
   list.forEach((it) => {
-    totalWins += it.qty;
-    winSqm += ((it.W * it.H) / 10000) * it.qty;
+    totalWins += it.qty; winSqm += ((it.W * it.H) / 10000) * it.qty;
     const hasArch = it.A > 0 && it.A < it.H;
     if (hasArch) {
       addCut(cutMap, '2068', 'تيوب عرض أسفل', it.W, it.qty);
       addCut(cutMap, '2068', 'جالس العقد', it.A, it.qty * 2);
-      const archRise = it.H - it.A;
-      const arc = it.W + archRise + ARCH_BEND_EXTRA;
+      const arc = it.W + (it.H - it.A) + ARCH_BEND_EXTRA;
       addCut(cutMap, '2068', `قوس (+${ARCH_BEND_EXTRA} سم)`, arc, it.qty);
       addCut(cutMap, '1652', `بركلوز قوس (+${ARCH_BEND_EXTRA} سم)`, arc, it.qty);
     } else {
@@ -1192,38 +1001,21 @@ function renderTables() {
       addCut(cutMap, '2068', 'تيوب ارتفاع', it.H, it.qty * 2);
     }
     const res = buildSvgMarkup(it.root, it.W, it.H, it.A, 420, 336, 26, false);
-    totalMuls += res.muls.length * it.qty;
     res.muls.forEach((m) => addCut(cutMap, '2999', `قاطع ${m.dir === 'v' ? 'عمودي' : 'أفقي'}`, m.len, it.qty));
     res.leaves.forEach((l) => {
-      const isTopArchLeaf = hasArch && l.y <= DED_TUBE + 0.5;
       if (l.n.type === 'fixed') {
-        if (isTopArchLeaf) {
-          totalBeadCorners += 2 * it.qty;
-          addCut(cutMap, '1652', 'بركلوز عرض (أسفل العقد)', Math.max(5, l.w - DED_BEAD), 1 * it.qty);
-          addCut(cutMap, '1652', 'بركلوز طول (جوانب)', Math.max(5, l.h - DED_BEAD), 2 * it.qty);
-        } else {
-          totalBeadCorners += 4 * it.qty;
-          addCut(cutMap, '1652', 'بركلوز عرض', Math.max(5, l.w - DED_BEAD), 2 * it.qty);
-          addCut(cutMap, '1652', 'بركلوز طول', Math.max(5, l.h - DED_BEAD), 2 * it.qty);
-        }
+        totalBeadCorners += 4 * it.qty;
+        addCut(cutMap, '1652', 'بركلوز عرض', Math.max(5, l.w - DED_BEAD), 2 * it.qty);
+        addCut(cutMap, '1652', 'بركلوز طول', Math.max(5, l.h - DED_BEAD), 2 * it.qty);
         const gw = Math.max(5, l.w - DED_FGW), gh = Math.max(5, l.h - DED_FGH);
         glassSqm += ((gw * gh) / 10000) * it.qty;
         const gk = `ثابت|${fmt(gw)}|${fmt(gh)}`;
         if (!glassMap.has(gk)) glassMap.set(gk, { k: 'زجاج ثابت', w: fmt(gw), h: fmt(gh), c: 0 });
         glassMap.get(gk).c += it.qty;
-      } else if (l.n.type === 'hopper') {
-        totalHoppers += it.qty;
-        addCut(cutMap, '2067', 'قلاب عرض', l.w, 2 * it.qty);
-        addCut(cutMap, '2067', 'قلاب طول', l.h, 2 * it.qty);
-        const gw = Math.max(5, l.w - DED_SG), gh = Math.max(5, l.h - DED_SG);
-        glassSqm += ((gw * gh) / 10000) * it.qty;
-        const gk = `قلاب|${fmt(gw)}|${fmt(gh)}`;
-        if (!glassMap.has(gk)) glassMap.set(gk, { k: 'زجاج قلاب', w: fmt(gw), h: fmt(gh), c: 0 });
-        glassMap.get(gk).c += it.qty;
       } else {
-        totalSashes += it.qty;
-        addCut(cutMap, '2067', 'درفة عرض', l.w, 2 * it.qty);
-        addCut(cutMap, '2067', 'درفة طول', l.h, 2 * it.qty);
+        if (l.n.type === 'hopper') totalHoppers += it.qty; else totalSashes += it.qty;
+        addCut(cutMap, '2067', 'درفة/قلاب عرض', l.w, 2 * it.qty);
+        addCut(cutMap, '2067', 'درفة/قلاب طول', l.h, 2 * it.qty);
         const gw = Math.max(5, l.w - DED_SG), gh = Math.max(5, l.h - DED_SG);
         glassSqm += ((gw * gh) / 10000) * it.qty;
         const gk = `درفة|${fmt(gw)}|${fmt(gh)}`;
@@ -1232,33 +1024,23 @@ function renderTables() {
       }
     });
   });
-
   totalWinSqm.textContent = `${winSqm.toFixed(2)} م²`;
   totalGlassSqm.textContent = `${glassSqm.toFixed(2)} م²`;
-
   const cutRows = Array.from(cutMap.values());
   cuts.innerHTML = `<table><thead><tr><th>القطعة</th><th>المقاس (سم)</th><th>العدد</th></tr></thead><tbody>${cutRows.map((r) => `<tr><td>${r.k}</td><td>${r.len}</td><td>${r.c}</td></tr>`).join('')}</tbody></table>`;
   glass.innerHTML = `<table><thead><tr><th>الزجاج</th><th>العرض</th><th>الارتفاع</th><th>العدد</th></tr></thead><tbody>${Array.from(glassMap.values()).map((r) => `<tr><td>${r.k}</td><td>${r.w}</td><td>${r.h}</td><td>${r.c}</td></tr>`).join('')}</tbody></table>`;
-
   const byCode = { '2068': [], '2999': [], '2067': [], '1652': [] };
-  cutRows.forEach((r) => { for (let i = 0; i < r.c; i++) byCode[r.code]?.push({ len: r.len, label: r.part }); });
-
-  const tBars = barsNeeded(byCode['2068'], parseScrapLengths(scrapTube.value));
-  const mBars = barsNeeded(byCode['2999'], parseScrapLengths(scrapMul.value));
-  const sBars = barsNeeded(byCode['2067'], parseScrapLengths(scrapSash.value));
-  const bBars = barsNeeded(byCode['1652'], parseScrapLengths(scrapBead.value));
-  const rubberM = ((tBars.totalCm + sBars.totalCm) / 100 * 1.08).toFixed(1);
-  const totalMovable = totalSashes + totalHoppers;
-  const assemblyScrews = (totalWins * 4 + totalMovable * 4 + totalMovable * 2) * 4;
-  const mullionScrews = totalMuls * 4;
-
+  cutRows.forEach((r) => { for (let i = 0; i < r.c; i++) byCode[r.code]?.push({ len: r.len }); });
   const profs = [
-    { name: 'تيوب حلق 2068', d: tBars },
-    { name: 'قاطع 2999', d: mBars },
-    { name: 'درفة/قلاب 2067', d: sBars },
-    { name: 'بركلوز 1652', d: bBars }
+    { name: 'تيوب حلق 2068', d: barsNeeded(byCode['2068'], getScrapEntries('tube')) },
+    { name: 'قاطع 2999', d: barsNeeded(byCode['2999'], getScrapEntries('mul')) },
+    { name: 'درفة/قلاب 2067', d: barsNeeded(byCode['2067'], getScrapEntries('sash')) },
+    { name: 'بركلوز 1652', d: barsNeeded(byCode['1652'], getScrapEntries('bead')) }
   ];
-
+  const rubberM = ((profs[0].d.totalCm + profs[2].d.totalCm) / 100 * 1.08).toFixed(1);
+  const totalMovable = totalSashes + totalHoppers;
+  lastBomText = profs.map((p) => `${p.name}: ${p.d.bars} عمود | هدر ${p.d.wastePct}%`).join('\n');
+  lastAccText = `زوايا تيوب: ${totalWins * 4} | درف: ${totalMovable * 4} | مفصلات: ${totalSashes * 2} | ربل: ${rubberM} م`;
   bomSection.innerHTML = `
     <div class="bom-box"><strong>الأعمدة (5.80 م) ونسبة الهدر</strong>
       <table><thead><tr><th>القطاع</th><th>الأعمدة</th><th>الصافي</th><th>الهدر</th></tr></thead>
@@ -1270,369 +1052,408 @@ function renderTables() {
         <tr><td>زوايا جمع تيوب</td><td>${totalWins * 4}</td></tr>
         <tr><td>زوايا جمع درف وقلاب</td><td>${totalMovable * 4}</td></tr>
         <tr><td>زوايا بركلوز 1652</td><td>${totalBeadCorners}</td></tr>
-        <tr><td>مفصلات درف (2 لكل درفة)</td><td>${totalSashes * 2}</td></tr>
-        <tr><td>مسكات / أقفال درف</td><td>${totalSashes}</td></tr>
-        <tr><td>قلاب (عدد)</td><td>${totalHoppers}</td></tr>
-        <tr><td>مفصلات / مقاصات قلاب</td><td>${totalHoppers * 2}</td></tr>
-        <tr><td>مسكات ضفدع (قلاب)</td><td>${totalHoppers}</td></tr>
-        <tr><td>براغي جمع (تيوب/درف/قلاب)</td><td>${assemblyScrews}</td></tr>
-        <tr><td>براغي قواطع 2999</td><td>${mullionScrews}</td></tr>
+        <tr><td>مفصلات درف</td><td>${totalSashes * 2}</td></tr>
         <tr><td>ربل (+8% هدر)</td><td>${rubberM} م</td></tr>
       </tbody></table>
-      ${totalHoppers > 0 ? `<div class="note-warn" style="margin-top:6px;">تنبيه: القلاب لا يُفضّل في واجهة الصالة الرئيسية؛ يُستخدم غالباً للتهوية العلوية أو المناور مع مسكة ضفدع.</div>` : ''}
     </div>
   `;
-
-  cutPlanSection.innerHTML = `<div class="bom-grid">${profs.filter((p) => p.d.plan.length).map((p) => `
-    <div class="bom-box"><strong>مخطط قص ${p.name}</strong>
-      ${p.d.plan.map((b) => {
-        const remColor = b.remCm > 200 ? '#d92d20' : '#147d64';
-        return `<div style="margin-bottom:7px;padding-bottom:5px;border-bottom:1px dashed #d5dfeb;font-size:11.5px;">
-          <div style="display:flex;justify-content:space-between;gap:6px;">
-            <strong>${b.isScrap ? b.barNo : 'قضيب ' + b.barNo} (${b.capCm} سم — ${b.usedPct}%)</strong>
-            <span style="color:${remColor};font-weight:800;">متبقي: ${b.remCm} سم</span>
-          </div>
-          <div style="margin-top:3px;color:#0f2940;font-weight:700;">${groupCuts(b.cuts).join(' | ')}</div>
-        </div>`;
-      }).join('')}
-    </div>`).join('')}</div>`;
 }
-
 function render(opts = {}) {
-  const W = Math.max(20, parseFloat(winW.value) || 100);
-  const H = Math.max(20, parseFloat(winH.value) || 160);
-  const A = parseFloat(archH.value) || 0;
-  const out = buildSvgMarkup(root, W, H, A, 420, 336, 26, true);
-  svg.innerHTML = out.svg;
-
+  const W = Math.max(20, parseFloat(winW.value) || 100), H = Math.max(20, parseFloat(winH.value) || 160), A = parseFloat(archH.value) || 0;
+  const out = buildSvgMarkup(root, W, H, A, 420, 336, 26, true); svg.innerHTML = out.svg;
   const sel = out.leaves.find((l) => l.n.id === selId) || out.leaves[0];
   if (sel) {
-    selId = sel.n.id;
-    selType.textContent = names[sel.n.type];
-    selDim.textContent = `${fmt(sel.w)} × ${fmt(sel.h)} سم`;
-    if (opts.preserveFocusId !== 'selW') selW.value = fmt(sel.w);
-    if (opts.preserveFocusId !== 'selH') selH.value = fmt(sel.h);
-    t_fixed.classList.toggle('active', sel.n.type === 'fixed');
-    t_right.classList.toggle('active', sel.n.type === 'sash_right');
-    t_left.classList.toggle('active', sel.n.type === 'sash_left');
-    t_hopper.classList.toggle('active', sel.n.type === 'hopper');
+    selId = sel.n.id; selType.textContent = names[sel.n.type]; selDim.textContent = `${fmt(sel.w)} × ${fmt(sel.h)} سم`;
+    if (opts.preserveFocusId !== 'selW') selW.value = fmt(sel.w); if (opts.preserveFocusId !== 'selH') selH.value = fmt(sel.h);
+    t_fixed.classList.toggle('active', sel.n.type === 'fixed'); t_right.classList.toggle('active', sel.n.type === 'sash_right');
+    t_left.classList.toggle('active', sel.n.type === 'sash_left'); t_hopper.classList.toggle('active', sel.n.type === 'hopper');
   }
-  renderSavedList();
-  renderTables();
+  renderSavedList(); renderTables();
 }
-
 (function initDraggableDock() {
-  const dock = document.getElementById('bottomDock');
-  const handle = document.getElementById('dockHandle');
+  const dock = document.getElementById('bottomDock'), handle = document.getElementById('dockHandle');
   if (!dock || !handle) return;
-
-  const DOCK_KEY = 'alrubaidi_v9_dock_y';
-  const isNetlify = /netlify/i.test(location.hostname || '');
-  const defaultOffset = isNetlify ? -72 : 0;
-  const minOffset = -Math.round(window.innerHeight * 0.65);
-  const maxOffset = 24;
-
-  let currentY = defaultOffset;
-  try {
-    const saved = parseFloat(localStorage.getItem(DOCK_KEY));
-    if (Number.isFinite(saved)) currentY = Math.max(minOffset, Math.min(maxOffset, saved));
-  } catch (_) {}
-
-  const applyY = (y) => {
-    currentY = Math.max(minOffset, Math.min(maxOffset, y));
-    dock.style.setProperty('--dock-y', `${currentY}px`);
-  };
-  applyY(currentY);
-
-  let dragging = false, startY = 0, startOffset = 0;
-
-  handle.addEventListener('pointerdown', (e) => {
-    dragging = true;
-    startY = e.clientY;
-    startOffset = currentY;
-    handle.setPointerCapture(e.pointerId);
-    e.preventDefault();
-  });
-
-  handle.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    applyY(startOffset + (e.clientY - startY));
-  });
-
-  const endDrag = () => {
-    if (!dragging) return;
-    dragging = false;
-    try { localStorage.setItem(DOCK_KEY, String(currentY)); } catch (_) {}
-  };
-  handle.addEventListener('pointerup', endDrag);
-  handle.addEventListener('pointercancel', endDrag);
-
-  handle.addEventListener('dblclick', () => {
-    applyY(defaultOffset);
-    try { localStorage.setItem(DOCK_KEY, String(currentY)); } catch (_) {}
-  });
+  let dragging = false, startY = 0, currentY = 0;
+  handle.addEventListener('pointerdown', (e) => { dragging = true; startY = e.clientY - currentY; handle.setPointerCapture(e.pointerId); });
+  handle.addEventListener('pointermove', (e) => { if (!dragging) return; currentY = Math.max(-420, Math.min(20, e.clientY - startY)); dock.style.setProperty('--dock-y', `${currentY}px`); });
+  handle.addEventListener('pointerup', () => { dragging = false; });
 })();
+loadTemplates(); renderPresetsBar(); renderScrapUI(); if (!loadJob()) loadTemplate(0);
+</script>
 
-loadTemplates();
-renderPresetsBar();
-if (!loadJob()) {
-  loadTemplate(0);
-}
+<script>
+(() => {
+  const SHEET_PRESETS_KEY = 'alrubaidi_v9_sheet_presets_v3';
+  const MAT_LABELS = { glass: 'زجاج', fiber: 'فيبر', cladding: 'كلادنج', lexan: 'لكسان' };
+  const MODES = [
+    { id: 'best',  label: 'أقل هدر (ذكي)', sort: (a, b) => (b.w * b.h) - (a.w * a.h) },
+    { id: 'shelf', label: 'شرائح متراصة', sort: (a, b) => Math.max(b.w, b.h) - Math.max(a.w, a.h) },
+    { id: 'same',  label: 'تجميع المتشابه', sort: (a, b) => (b.w * 1000 + b.h) - (a.w * 1000 + a.h) },
+    { id: 'row',   label: 'شرائح طولية', sort: (a, b) => b.h - a.h || b.w - a.w },
+    { id: 'col',   label: 'شرائح عرضية', sort: (a, b) => b.w - a.w || b.h - a.h }
+  ];
+  const PALETTE = ['#fde68a', '#bfdbfe', '#bbf7d0', '#fecdd3', '#e9d5ff', '#fed7aa', '#bae6fd', '#ddd6fe'];
+  let pieces = [], plans = {}, activeMode = 'best', sheetIdx = 0;
+  let manualEditMode = false, selectedPieceIdx = -1;
+  let parkingTray = [];
+
+  function renderParkingTray() {
+    const cntEl = document.getElementById('shParkingCnt');
+    const listEl = document.getElementById('shParkingList');
+    if (cntEl) cntEl.textContent = String(parkingTray.length);
+    if (!listEl) return;
+    if (!parkingTray.length) {
+      listEl.innerHTML = '<span style="font-size:11px;color:var(--muted);">السلة فارغة — اضغط على قطعة في اللوح ثم "إخراج للسلة".</span>';
+      return;
+    }
+    listEl.innerHTML = parkingTray.map((item, i) => {
+      const bg = PALETTE[(item.id - 1) % PALETTE.length];
+      return `<div class="parking-item" style="background:${bg};">
+        <span>#${item.id} ${fmt(item.w)}×${fmt(item.h)}${item.rotated ? ' ↻' : ''}</span>
+        <button type="button" style="background:#0f3d5e;color:#fff;" onclick="rotateParkedPiece(${i})">↻</button>
+        <button type="button" style="background:#147d64;color:#fff;" onclick="restoreParkedPiece(${i})">↩ للّوح</button>
+        <button type="button" style="background:#fee2e2;color:#b91c1c;" onclick="removeParkedPiece(${i})">✕</button>
+      </div>`;
+    }).join('');
+  }
+
+  window.parkSelectedPiece = () => {
+    const sh = plans[activeMode]?.sheets?.[sheetIdx];
+    const r = sh?.rects?.[selectedPieceIdx];
+    if (!sh || !r) return alert('اختر قطعة من اللوح أولاً.');
+    parkingTray.push({ ...r });
+    sh.rects.splice(selectedPieceIdx, 1);
+    selectedPieceIdx = -1;
+    recomputeSheetFreeRects(sh);
+    syncManualToolbar();
+    redrawCurrentSheetOnly();
+  };
+
+  window.parkWholeSheet = () => {
+    const sh = plans[activeMode]?.sheets?.[sheetIdx];
+    if (!sh || !sh.rects.length) return alert('اللوح فارغ بالفعل.');
+    parkingTray.push(...sh.rects.map((r) => ({ ...r })));
+    sh.rects = [];
+    selectedPieceIdx = -1;
+    recomputeSheetFreeRects(sh);
+    syncManualToolbar();
+    redrawCurrentSheetOnly();
+  };
+
+  window.rotateParkedPiece = (idx) => {
+    const item = parkingTray[idx]; if (!item) return;
+    const tmp = item.w; item.w = item.h; item.h = tmp; item.rotated = !item.rotated;
+    renderParkingTray();
+  };
+
+  function findFreeSlotForPiece(sh, pw, ph) {
+    const kerf = readKerfValue();
+    for (const f of (sh.free || [])) {
+      if (f.x + pw <= sh.W + 0.01 && f.y + ph <= sh.H + 0.01 && pw <= f.w + 0.01 && ph <= f.h + 0.01) return { x: f.x, y: f.y };
+    }
+    for (let y = 0; y + ph <= sh.H + 0.01; y += 2) {
+      for (let x = 0; x + pw <= sh.W + 0.01; x += 2) {
+        const cand = { x, y, w: pw + kerf, h: ph + kerf };
+        if (!(sh.rects || []).some((other) => rectsOverlap(cand, other, 0))) return { x, y };
+      }
+    }
+    return null;
+  }
+
+  window.restoreParkedPiece = (idx) => {
+    const item = parkingTray[idx], sh = plans[activeMode]?.sheets?.[sheetIdx];
+    if (!item || !sh) return;
+    const allowRotate = Boolean(document.getElementById('shAllowRotate')?.checked);
+    let slot = findFreeSlotForPiece(sh, item.w, item.h), rot = item.rotated, pw = item.w, ph = item.h;
+    if (!slot && allowRotate) { slot = findFreeSlotForPiece(sh, item.h, item.w); if (slot) { pw = item.h; ph = item.w; rot = !item.rotated; } }
+    if (!slot) return alert('لا يوجد مكان خالٍ لهذه القطعة في اللوح الحالي.');
+    sh.rects.push({ id: item.id, x: slot.x, y: slot.y, w: pw, h: ph, rotated: rot });
+    parkingTray.splice(idx, 1);
+    selectedPieceIdx = sh.rects.length - 1;
+    recomputeSheetFreeRects(sh);
+    syncManualToolbar();
+    redrawCurrentSheetOnly();
+  };
+
+  window.returnAllParkedPieces = () => {
+    for (let i = parkingTray.length - 1; i >= 0; i--) window.restoreParkedPiece(i);
+  };
+  window.removeParkedPiece = (idx) => { parkingTray.splice(idx, 1); renderParkingTray(); };
+
+  window.toggleSheetPresetsBar = (forceOpen) => {
+    const wrap = document.getElementById('shPresetsWrap'), btn = document.getElementById('shPresetsToggleBtn');
+    const next = typeof forceOpen === 'boolean' ? forceOpen : wrap.style.display === 'none';
+    wrap.style.display = next ? 'grid' : 'none'; btn.textContent = next ? 'إخفاء مقاسات الألواح' : 'إظهار مقاسات الألواح';
+  };
+
+  function defaultSheetPresetsState() {
+    return {
+      presets: [
+        { name: 'جامبو', W: 330, H: 214, mat: 'glass', allowRotate: true },
+        { name: 'قياسي', W: 321, H: 225, mat: 'glass', allowRotate: true },
+        { name: 'فيبر قياسي', W: 244, H: 122, mat: 'fiber', allowRotate: false },
+        { name: 'كلادنج قياسي', W: 244, H: 122, mat: 'cladding', allowRotate: false }
+      ]
+    };
+  }
+  function loadSheetPresetsState() {
+    try { const raw = JSON.parse(localStorage.getItem(SHEET_PRESETS_KEY) || 'null'); if (raw && Array.isArray(raw.presets)) return raw; } catch (_) {}
+    return defaultSheetPresetsState();
+  }
+  function saveSheetPresetsState(st) { try { localStorage.setItem(SHEET_PRESETS_KEY, JSON.stringify(st)); } catch (_) {} }
+  function renderSheetPresetsBar() {
+    const bar = document.getElementById('shSavedPresets'); if (!bar) return;
+    const st = loadSheetPresetsState(), q = (document.getElementById('shPresetSearch')?.value || '').trim().toLowerCase();
+    const list = st.presets.map((p, idx) => ({ p, idx })).filter(({ p }) => !q || `${p.name} ${p.W} ${p.H}`.toLowerCase().includes(q));
+    bar.innerHTML = list.map(({ p, idx }) => `<button type="button" class="sheet-saved-chip" onclick="selectSheetPreset(${idx})"><span><strong>${fmt(p.W)} × ${fmt(p.H)}</strong><br><small>${p.name}</small></span><span class="rm" onclick="deleteSheetPreset(${idx}, event)">✕</span></button>`).join('');
+  }
+  window.saveSheetPreset = () => {
+    const W = fmt(parseFloat(document.getElementById('shW')?.value) || 330), H = fmt(parseFloat(document.getElementById('shH')?.value) || 214);
+    const name = (document.getElementById('shPresetName')?.value || '').trim() || `${W}×${H}`;
+    const st = loadSheetPresetsState(); st.presets.unshift({ name, W, H }); saveSheetPresetsState(st); renderSheetPresetsBar();
+  };
+  window.selectSheetPreset = (idx) => {
+    const p = loadSheetPresetsState().presets[idx]; if (!p) return;
+    document.getElementById('shW').value = p.W; document.getElementById('shH').value = p.H; runSheetOptimizer();
+  };
+  window.deleteSheetPreset = (idx, ev) => { ev.stopPropagation(); const st = loadSheetPresetsState(); st.presets.splice(idx, 1); saveSheetPresetsState(st); renderSheetPresetsBar(); };
+  window.onSheetSizeInput = () => { renderSheetPresetsBar(); runSheetOptimizer(); };
+  window.onSheetMatChange = () => runSheetOptimizer();
+  function readKerfValue() { const v = parseFloat(document.getElementById('shKerf')?.value); return Number.isFinite(v) && v >= 0 ? v : 0; }
+  function mergeFreeRects(rects) {
+    const out = [];
+    for (let i = 0; i < rects.length; i++) {
+      const a = rects[i]; if (a.w < 5 || a.h < 5) continue;
+      let contained = false;
+      for (let j = 0; j < rects.length; j++) {
+        if (i === j) continue;
+        const b = rects[j];
+        if (a.x >= b.x - 0.01 && a.y >= b.y - 0.01 && a.x + a.w <= b.x + b.w + 0.01 && a.y + a.h <= b.y + b.h + 0.01) { contained = true; break; }
+      }
+      if (!contained) out.push(a);
+    }
+    return out;
+  }
+  function subtractPlacedRect(freeList, px, py, pw, ph, kerf) {
+    const rw = pw + kerf, rh = ph + kerf, next = [];
+    for (const f of freeList) {
+      if (px >= f.x + f.w - 0.01 || px + rw <= f.x + 0.01 || py >= f.y + f.h - 0.01 || py + rh <= f.y + 0.01) { next.push(f); continue; }
+      if (px > f.x + 0.01) next.push({ x: f.x, y: f.y, w: px - f.x, h: f.h });
+      if (px + rw < f.x + f.w - 0.01) next.push({ x: px + rw, y: f.y, w: (f.x + f.w) - (px + rw), h: f.h });
+      if (py > f.y + 0.01) next.push({ x: f.x, y: f.y, w: f.w, h: py - f.y });
+      if (py + rh < f.y + f.h - 0.01) next.push({ x: f.x, y: py + rh, w: f.w, h: (f.y + f.h) - (py + rh) });
+    }
+    return mergeFreeRects(next);
+  }
+  function recomputeSheetFreeRects(sh) {
+    const kerf = readKerfValue();
+    let free = [{ x: 0, y: 0, w: sh.W, h: sh.H }];
+    (sh.rects || []).forEach((r) => { free = subtractPlacedRect(free, r.x, r.y, r.w, r.h, kerf); });
+    sh.free = free;
+  }
+  function rectsOverlap(a, b, pad = 0.05) { return !(a.x + a.w <= b.x + pad || b.x + b.w <= a.x + pad || a.y + a.h <= b.y + pad || b.y + b.h <= a.y + pad); }
+  function syncManualToolbar() {
+    const bar = document.getElementById('shManualBar'), btn = document.getElementById('shManualBtn'), info = document.getElementById('shManualInfo');
+    if (btn) btn.classList.toggle('active', manualEditMode);
+    if (bar) bar.classList.toggle('open', manualEditMode);
+    renderParkingTray();
+    if (!manualEditMode || !info) return;
+    const r = plans[activeMode]?.sheets?.[sheetIdx]?.rects?.[selectedPieceIdx];
+    info.textContent = r ? `محدد: #${r.id} (${fmt(r.w)}×${fmt(r.h)} سم)` : 'وضع التعديل اليدوي مفعّل — اضغط على قطعة داخل الرسم.';
+  }
+  window.toggleManualEdit = () => { manualEditMode = !manualEditMode; if (!manualEditMode) selectedPieceIdx = -1; syncManualToolbar(); redrawCurrentSheetOnly(); };
+  window.selectSheetPiece = (idx) => { if (!manualEditMode) return; selectedPieceIdx = idx; syncManualToolbar(); redrawCurrentSheetOnly(); };
+  window.moveSelectedPiece = (dx, dy) => {
+    const sh = plans[activeMode]?.sheets?.[sheetIdx], r = sh?.rects?.[selectedPieceIdx];
+    if (!sh || !r) return alert('اختر قطعة أولاً.');
+    const cand = { ...r, x: Math.max(0, Math.min(sh.W - r.w, r.x + dx)), y: Math.max(0, Math.min(sh.H - r.h, r.y + dy)) };
+    if (sh.rects.some((o, i) => i !== selectedPieceIdx && rectsOverlap(cand, o))) return alert('يوجد تداخل.');
+    Object.assign(r, cand); recomputeSheetFreeRects(sh); syncManualToolbar(); redrawCurrentSheetOnly();
+  };
+  window.rotateSelectedPiece = () => {
+    const sh = plans[activeMode]?.sheets?.[sheetIdx], r = sh?.rects?.[selectedPieceIdx];
+    if (!sh || !r) return alert('اختر قطعة أولاً.');
+    const cand = { ...r, w: r.h, h: r.w, rotated: !r.rotated };
+    if (cand.x + cand.w > sh.W + 0.01 || cand.y + cand.h > sh.H + 0.01) return alert('يتجاوز حدود اللوح.');
+    if (sh.rects.some((o, i) => i !== selectedPieceIdx && rectsOverlap(cand, o))) return alert('يوجد تداخل.');
+    Object.assign(r, cand); recomputeSheetFreeRects(sh); syncManualToolbar(); redrawCurrentSheetOnly();
+  };
+  window.moveSelectedPieceToOtherSheet = (dir) => {
+    const plan = plans[activeMode], list = plan?.sheets || [], sh = list[sheetIdx], r = sh?.rects?.[selectedPieceIdx];
+    if (!sh || !r || list.length < 2) return alert('يلزم وجود لوح آخر.');
+    const targetIdx = (sheetIdx + dir + list.length) % list.length, target = list[targetIdx];
+    const slot = findFreeSlotForPiece(target, r.w, r.h);
+    if (!slot) return alert('لا يوجد فراغ في اللوح الآخر.');
+    target.rects.push({ id: r.id, x: slot.x, y: slot.y, w: r.w, h: r.h, rotated: r.rotated });
+    recomputeSheetFreeRects(target); sh.rects.splice(selectedPieceIdx, 1); recomputeSheetFreeRects(sh);
+    sheetIdx = targetIdx; selectedPieceIdx = target.rects.length - 1; syncManualToolbar(); redrawCurrentSheetOnly();
+  };
+  function redrawCurrentSheetOnly() { renderSheetUI(Math.max(20, parseFloat(document.getElementById('shW')?.value) || 330), Math.max(20, parseFloat(document.getElementById('shH')?.value) || 214), readKerfValue(), Boolean(document.getElementById('shAllowRotate')?.checked)); }
+  window.openSheetModal = () => { document.body.classList.add('sheet-open'); document.getElementById('sheetModal').classList.add('open'); renderSheetPresetsBar(); importGlassToSheet(); };
+  window.closeSheetModal = () => { document.body.classList.remove('sheet-open'); document.getElementById('sheetModal').classList.remove('open'); };
+  window.importGlassToSheet = () => {
+    pieces = []; let idx = 1;
+    [...document.querySelectorAll('#glass tbody tr')].forEach((tr) => {
+      const c = [...tr.children].map((td) => td.textContent.trim());
+      if (c.length >= 4) pieces.push({ id: idx++, w: parseFloat(c[1]), h: parseFloat(c[2]), qty: parseInt(c[3], 10) || 1 });
+    });
+    runSheetOptimizer();
+  };
+  function packMode(W, H, kerf, allowRotate, mode) {
+    const items = []; pieces.forEach((p) => { for (let i = 0; i < p.qty; i++) items.push({ id: p.id, w: p.w, h: p.h }); });
+    items.sort(mode.sort);
+    const sheets = [];
+    for (const it of items) {
+      let placed = false;
+      const orients = allowRotate && Math.abs(it.w - it.h) > 0.01 ? [[it.w, it.h, false], [it.h, it.w, true]] : [[it.w, it.h, false]];
+      for (const sh of sheets) {
+        for (const f of sh.free) {
+          for (const [pw, ph, rot] of orients) {
+            if (f.x + pw <= sh.W + 0.01 && f.y + ph <= sh.H + 0.01 && pw <= f.w + 0.01 && ph <= f.h + 0.01) {
+              sh.rects.push({ id: it.id, x: f.x, y: f.y, w: pw, h: ph, rotated: rot });
+              sh.free = subtractPlacedRect(sh.free, f.x, f.y, pw, ph, kerf); placed = true; break;
+            }
+          }
+          if (placed) break;
+        }
+        if (placed) break;
+      }
+      if (!placed) {
+        const [pw, ph, rot] = orients[0];
+        const sh = { name: `لوح ${sheets.length + 1}`, W, H, rects: [{ id: it.id, x: 0, y: 0, w: pw, h: ph, rotated: rot }], free: subtractPlacedRect([{ x: 0, y: 0, w: W, h: H }], 0, 0, pw, ph, kerf) };
+        sheets.push(sh);
+      }
+    }
+    const areaUsed = items.reduce((s, p) => s + p.w * p.h, 0), stockArea = sheets.length * W * H;
+    return { sheets, newSheetsCount: sheets.length, waste: stockArea > 0 ? Math.max(0, ((stockArea - areaUsed) / stockArea) * 100).toFixed(1) : '0.0', count: items.length, cutSqm: (areaUsed / 10000).toFixed(2), sheetsSqm: (stockArea / 10000).toFixed(2) };
+  }
+  window.runSheetOptimizer = () => {
+    parkingTray = [];
+    const W = Math.max(20, parseFloat(document.getElementById('shW').value) || 330), H = Math.max(20, parseFloat(document.getElementById('shH').value) || 214);
+    const kerf = readKerfValue(), allowRotate = Boolean(document.getElementById('shAllowRotate')?.checked);
+    plans = {}; MODES.forEach((m) => { plans[m.id] = packMode(W, H, kerf, allowRotate, m); });
+    sheetIdx = 0; selectedPieceIdx = -1; syncManualToolbar(); renderSheetUI(W, H, kerf, allowRotate);
+  };
+  window.stepSheet = (d) => { const list = plans[activeMode]?.sheets || []; if (!list.length) return; sheetIdx = (sheetIdx + d + list.length) % list.length; selectedPieceIdx = -1; syncManualToolbar(); redrawCurrentSheetOnly(); };
+  window.setSheetMode = (id) => { activeMode = id; sheetIdx = 0; selectedPieceIdx = -1; syncManualToolbar(); redrawCurrentSheetOnly(); };
+  function buildSheetSvgMarkup(sh, fallbackW, fallbackH, interactiveManual = false) {
+    const sw = sh?.W || fallbackW, shH = sh?.H || fallbackH, vw = 640, vh = 450, pad = 16;
+    const sc = Math.min((vw - pad * 2) / sw, (vh - pad * 2) / shH), dw = sw * sc, dh = shH * sc, ox = (vw - dw) / 2, oy = (vh - dh) / 2;
+    let svg = `<rect x="${ox}" y="${oy}" width="${dw}" height="${dh}" fill="#f8fbff" stroke="#0f3d5e" stroke-width="2.4" rx="4"/>`;
+    (sh.rects || []).forEach((r, idx) => {
+      const x = ox + r.x * sc, y = oy + r.y * sc, w = r.w * sc, h = r.h * sc, fill = PALETTE[(r.id - 1) % PALETTE.length], isSel = interactiveManual && idx === selectedPieceIdx;
+      svg += `<rect ${interactiveManual ? `onclick="selectSheetPiece(${idx})" style="cursor:pointer;"` : ''} x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${isSel ? '#d92d20' : '#0f2940'}" stroke-width="${isSel ? 3 : 1.2}"/>`;
+      if (w > 40 && h > 18) svg += `<text pointer-events="none" x="${x + w / 2}" y="${y + h / 2 + 4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f2940">#${r.id} ${fmt(r.w)}×${fmt(r.h)}</text>`;
+    });
+    return svg;
+  }
+  function renderSheetUI(W, H, kerf, allowRotate) {
+    const matLabel = MAT_LABELS[document.getElementById('shMat').value] || 'زجاج';
+    const activePlan = plans[activeMode] || { cutSqm: '0.00', sheetsSqm: '0.00' };
+    document.getElementById('shMeta').textContent = `${matLabel} · اللوح ${fmt(W)}×${fmt(H)} · قص ${activePlan.cutSqm} م² · ألواح ${activePlan.sheetsSqm} م² · تدوير ${allowRotate ? 'نعم' : 'لا'}`;
+    document.getElementById('shModes').innerHTML = MODES.map((m) => { const p = plans[m.id] || { newSheetsCount: 0, waste: '0.0' }; return `<div class="sheet-mode ${m.id === activeMode ? 'active' : ''}" onclick="setSheetMode('${m.id}')"><strong>${m.label}</strong><div style="font-size:11.5px">${p.newSheetsCount} ألواح · هدر ${p.waste}%</div></div>`; }).join('');
+    const list = plans[activeMode]?.sheets || [];
+    document.getElementById('shPage').textContent = `${list.length ? sheetIdx + 1 : 0} / ${list.length}`;
+    const sh = list[sheetIdx];
+    document.getElementById('shTitle').textContent = sh ? `${sh.name} (${fmt(sh.W)}×${fmt(sh.H)})` : '';
+    document.getElementById('shSvg').innerHTML = sh ? buildSheetSvgMarkup(sh, W, H, manualEditMode) : '';
+  }
+  window.shareSheetWhatsApp = async () => {
+    const p = plans[activeMode]; if (!p) return;
+    const msg = `تقطيف ${MAT_LABELS[document.getElementById('shMat').value]} — ${p.newSheetsCount} ألواح — هدر ${p.waste}%`;
+    try { await navigator.clipboard?.writeText(msg); } catch (_) {}
+    if (navigator.share) { try { await navigator.share({ text: msg }); return; } catch (_) {} }
+    alert(msg);
+  };
+  window.shareSheetImage = async () => { alert('استخدم مشاركة صورة التقرير من الصفحة الرئيسية أو الطباعة.'); };
+  window.printSheetPlan = () => { window.print(); };
+})();
 </script>
 
 <script>
 (function () {
   const STORAGE_KEY = "rubaidi_v9_license";
-  const ADMIN_STORAGE_KEY = "rubaidi_v9_admin";
   const DEVICE_KEY = "rubaidi_v9_device_id";
-  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKW-tnjE8z0yLu8TyFbIzWqp62k5sq2MkqgiTirxYbqDkvNr-k9T3Xi3GlkLvAodwf/exec";
-
-  const SECRET_SALT = "RUBAIDI_SANAA_772507747_SALT_2026_CHANGE_ME";
-  const ADMIN_TOKEN = "RUBAIDI_MASTER_772507747";
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKW-tnjE8zOyLu8TyFbtzWqp62k5sq2MkqgITrxYbqDkvNr-k9T3X3QNLvAudwf/exec";
   const YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 
   function normalizePhone(phone) {
-    let digits = (phone || "").replace(/\D/g, "");
-    if (digits.startsWith("00967")) digits = digits.slice(5);
-    else if (digits.startsWith("967") && digits.length > 9) digits = digits.slice(3);
-    return digits;
+    let d = (phone || "").replace(/\D/g, "");
+    if (d.startsWith("00967")) d = d.slice(5);
+    else if (d.startsWith("967") && d.length > 9) d = d.slice(3);
+    return d;
   }
-
   function getDeviceId() {
     let id = localStorage.getItem(DEVICE_KEY);
-    if (!id) {
-      id = "DEV-" + (window.crypto?.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2, 12));
-      localStorage.setItem(DEVICE_KEY, id);
-    }
+    if (!id) { id = "DEV-" + Math.random().toString(36).slice(2, 12); localStorage.setItem(DEVICE_KEY, id); }
     return id;
   }
-
-  async function makeCode(phone) {
-    const clean = normalizePhone(phone);
-    if (!clean || !window.crypto || !window.crypto.subtle) return "";
-    const data = new TextEncoder().encode(clean + "|" + SECRET_SALT + "|v9");
-    const hash = await crypto.subtle.digest("SHA-256", data);
-    const hex = Array.from(new Uint8Array(hash))
-      .map(b => b.toString(16).padStart(2, "0"))
-      .join("")
-      .toUpperCase();
-    return "RB-" + hex.slice(0, 4) + "-" + hex.slice(4, 8);
-  }
-
   async function verifyRemote(phone, code) {
-    if (!APPS_SCRIPT_URL) return { mode: "local_only" };
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 10000);
     try {
       const res = await fetch(APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        signal: controller.signal,
-        body: JSON.stringify({
-          action: "verify",
-          phone: normalizePhone(phone),
-          code: code.trim().toUpperCase(),
-          deviceId: getDeviceId()
-        })
+        body: JSON.stringify({ action: "verify", phone: normalizePhone(phone), code: code.trim().toUpperCase(), deviceId: getDeviceId() })
       });
       const data = await res.json();
-      return { mode: "remote", ...data };
+      return { ok: true, ...data };
     } catch (_) {
-      return { mode: "offline" };
-    } finally {
-      clearTimeout(timer);
+      return { ok: false };
     }
   }
-
-  function isLicenseValid(info) {
-    if (!info) return false;
-    if (info.role === "owner") return true;
-    if (!info.at || typeof info.at !== "number") return false;
-    const exp = typeof info.expiresAt === "number" ? info.expiresAt : (info.at + YEAR_MS);
-    return Date.now() <= exp;
-  }
-
-  function formatExpiry(ts) {
-    try {
-      return new Date(ts).toLocaleDateString("ar-YE", {
-        year: "numeric",
-        month: "short",
-        day: "numeric"
-      });
-    } catch (_) {
-      return new Date(ts).toISOString().slice(0, 10);
-    }
-  }
-
-  function renderLicenseBadge(info) {
-    let badge = document.getElementById("rubaidi-license-badge");
-    if (!badge) {
-      badge = document.createElement("div");
-      badge.id = "rubaidi-license-badge";
-      badge.className = "no-print";
-      badge.style.cssText =
-        "max-width:760px;margin:8px auto 0;padding:6px 12px;border-radius:10px;background:#eef4fa;border:1px solid #c6d6e6;color:#0f3d5e;font-size:11.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;";
-      const wrap = document.querySelector(".wrap");
-      if (wrap) wrap.prepend(badge);
-    }
-
-    if (info && info.role === "owner") {
-      badge.innerHTML = `
-        <span>الوضع: <b>مالك النظام (مفتوح)</b></span>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" onclick="window.rubaidiResetLicense()" style="border:1px solid #cbd5e1;background:#fff;color:#0f2940;border-radius:7px;padding:3px 8px;font-size:11px;font-weight:800;cursor:pointer;">اختبار قفل الفنيين</button>
-          <button type="button" onclick="window.rubaidiLogoutOwner()" style="border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;border-radius:7px;padding:3px 8px;font-size:11px;font-weight:800;cursor:pointer;">خروج للمالك</button>
-        </div>
-      `;
-      return;
-    }
-
-    const exp = typeof info?.expiresAt === "number" ? info.expiresAt : ((info?.at || Date.now()) + YEAR_MS);
-    badge.innerHTML = `
-      <span>الترخيص السنوي مرتبط بالرقم: <b dir="ltr">${info?.phone || ""}</b></span>
-      <span>ينتهي في: <b>${formatExpiry(exp)}</b></span>
-    `;
-  }
-
   function unlockUI(info) {
-    const now = Date.now();
-    const normalized = info && info.role === "owner"
-      ? { ...info, at: info.at || now }
-      : {
-          ...info,
-          at: info?.at || now,
-          expiresAt: typeof info?.expiresAt === "number" ? info.expiresAt : ((info?.at || now) + YEAR_MS)
-        };
-
     document.body.dataset.rubaidiLicensed = "1";
-    const bar = document.getElementById("rubaidi-lock-banner");
-    if (bar) bar.remove();
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
-    renderLicenseBadge(normalized);
+    document.getElementById("rubaidi-lock-banner")?.remove();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(info));
   }
-
-  function resetLicenseForTesting() {
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem(ADMIN_STORAGE_KEY);
-    document.body.dataset.rubaidiLicensed = "0";
-    renderLockBanner("تم مسح الترخيص لاختبار شاشة الفنيين.");
-  }
-
-  function logoutOwner() {
-    resetLicenseForTesting();
-    history.replaceState({}, "", window.location.pathname);
-  }
-
-  window.rubaidiGenCode = makeCode;
-  window.rubaidiResetLicense = resetLicenseForTesting;
-  window.rubaidiLogoutOwner = logoutOwner;
-
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("rubaidi_admin") === ADMIN_TOKEN) {
-    localStorage.setItem(ADMIN_STORAGE_KEY, "1");
-    history.replaceState({}, "", window.location.pathname);
-  }
-
-  if (localStorage.getItem(ADMIN_STORAGE_KEY) === "1") {
-    unlockUI({ phone: "772507747", code: "ADMIN", role: "owner", at: Date.now() });
-    return;
-  }
-
-  function renderLockBanner(customNotice = "") {
+  function renderLockBanner(msgText = "") {
     if (document.getElementById("rubaidi-lock-banner")) return;
     const box = document.createElement("div");
     box.id = "rubaidi-lock-banner";
-    box.style.cssText =
-      "position:fixed;inset:0;z-index:999999;background:rgba(10,20,30,.95);color:#fff;display:flex;align-items:center;justify-content:center;padding:16px 16px 84px;font-family:Tahoma,sans-serif;direction:rtl;";
+    box.style.cssText = "position:fixed;inset:0;z-index:999999;background:rgba(10,20,30,.95);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Tahoma,sans-serif;direction:rtl;";
     box.innerHTML = `
-      <div style="background:#ffffff;color:#111;width:100%;max-width:390px;border-radius:14px;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,.4)">
-        <div style="font-size:12px;color:#0f4c81;font-weight:bold;margin-bottom:4px">الربيدي ديلوكس للألمنيوم — صنعاء</div>
-        <h3 style="margin:0 0 6px;font-size:18px">تفعيل نسخة الفنيين (v9 — سنة)</h3>
-        <p style="margin:0 0 12px;font-size:13px;color:#444;line-height:1.55">
-          الاشتراك لمدة <b>سنة كاملة (12 شهراً)</b>. بعد التحويل عبر <b>تطبيق جيب</b>، تواصل مع الإدارة:
-          <b dir="ltr">772507747</b> <span dir="ltr">(@Rubaidi.o)</span>
-        </p>
-        <input id="lic-phone" type="tel" inputmode="numeric" placeholder="رقم جوال الورشة (مثال 77xxxxxxx)" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;font-size:14px">
-        <input id="lic-code" type="text" placeholder="كود التفعيل (مثال RB-1A2B-3C4D)" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;text-transform:uppercase;font-size:14px">
-        <button id="lic-btn" style="width:100%;padding:11px;border:0;border-radius:8px;background:#0f4c81;color:#fff;font-weight:bold;font-size:15px;cursor:pointer">تفعيل الحاسبة (سنة)</button>
-        <div id="lic-msg" style="margin-top:8px;font-size:12px;color:#b91c1c;min-height:18px">${customNotice}</div>
+      <div style="background:#fff;color:#111;width:100%;max-width:390px;border-radius:14px;padding:20px;">
+        <div style="font-size:12px;color:#0f4c81;font-weight:bold;">الربيدي ديلوكس للألمنيوم — صنعاء</div>
+        <h3 style="margin:4px 0 8px;font-size:18px;">تفعيل نسخة الفنيين (v9)</h3>
+        <p style="margin:0 0 12px;font-size:13px;color:#444;">بعد التحويل عبر تطبيق جيب، تواصل مع <b>772507747</b> (@Rubaidi.o).</p>
+        <input id="lic-phone" type="tel" placeholder="رقم الجوال" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:8px;">
+        <input id="lic-code" type="text" placeholder="كود التفعيل" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #cbd5e1;border-radius:8px;text-transform:uppercase;">
+        <button id="lic-btn" style="width:100%;padding:11px;border:0;border-radius:8px;background:#0f4c81;color:#fff;font-weight:bold;cursor:pointer;">تفعيل</button>
+        <div id="lic-msg" style="margin-top:8px;font-size:12px;color:#b91c1c;">${msgText}</div>
       </div>
     `;
     document.body.appendChild(box);
-
-    const btn = document.getElementById("lic-btn");
-    btn.onclick = async () => {
+    document.getElementById("lic-btn").onclick = async () => {
       const phone = normalizePhone(document.getElementById("lic-phone").value);
       const code = document.getElementById("lic-code").value.trim().toUpperCase();
       const msg = document.getElementById("lic-msg");
-
-      if (phone.length < 7) {
-        msg.textContent = "أدخل رقم جوال صحيحاً (7 أرقام على الأقل).";
-        return;
-      }
-
-      const prevText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = "جاري التحقق...";
-
-      try {
-        const remote = await verifyRemote(phone, code);
-        if (remote.mode === "remote") {
-          if (!remote.valid) {
-            const mapErr = {
-              device_mismatch: "هذا الكود مرتبط بجهاز آخر. تواصل مع 772507747 لإعادة الربط.",
-              revoked: "تم إيقاف هذا الكود من الإدارة.",
-              expired: "انتهت صلاحية هذا الكود.",
-              not_found: "الكود أو الرقم غير مسجل."
-            };
-            msg.textContent = remote.message || mapErr[remote.reason] || "تعذر التحقق من الكود.";
-            return;
-          }
-          const expRaw = remote.expires_at || remote.expiry_date || "";
-          const expTs = expRaw ? new Date(String(expRaw).slice(0, 10) + "T23:59:59").getTime() : (Date.now() + YEAR_MS);
-          unlockUI({ phone, code, at: Date.now(), expiresAt: Number.isFinite(expTs) ? expTs : (Date.now() + YEAR_MS), verifiedRemote: true });
-          return;
-        }
-
-        const expected = await makeCode(phone);
-        if (expected && code === expected) {
-          const now = Date.now();
-          unlockUI({ phone, code, at: now, expiresAt: now + YEAR_MS, verifiedRemote: false });
-        } else {
-          msg.textContent = remote.mode === "offline"
-            ? "تعذر الاتصال بالخادم (أو انتهت المهلة). تأكد من الإنترنت أو الكود."
-            : "الكود غير مطابق لرقم الجوال. تأكد من الرقم أو تواصل مع 772507747.";
-        }
-      } finally {
-        btn.disabled = false;
-        btn.textContent = prevText;
-      }
+      if (phone.length < 7 || !code) { msg.textContent = "أدخل الرقم والكود."; return; }
+      const r = await verifyRemote(phone, code);
+      if (!r.ok) { msg.textContent = "تعذر الاتصال بخادم التفعيل. تحقق من الإنترنت."; return; }
+      if (!r.valid) { msg.textContent = "الكود غير صالح أو منتهي أو مرتبط بجهاز آخر."; return; }
+      const exp = r.expires_at ? new Date(r.expires_at + "T23:59:59").getTime() : (Date.now() + YEAR_MS);
+      unlockUI({ phone, code, at: Date.now(), expiresAt: exp, verifiedRemote: true });
     };
   }
 
-  const observer = new MutationObserver(() => {
-    if (document.body.dataset.rubaidiLicensed !== "1" && !document.getElementById("rubaidi-lock-banner")) {
-      renderLockBanner();
+  async function revalidateSavedLicense() {
+    const cur = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (!cur?.verifiedRemote || !cur?.phone || !cur?.code) return;
+    const r = await verifyRemote(cur.phone, cur.code);
+    if (r.ok && !r.valid) {
+      localStorage.removeItem(STORAGE_KEY);
+      document.body.dataset.rubaidiLicensed = "0";
+      location.reload();
     }
-  });
-  observer.observe(document.body, { childList: true, subtree: true });
+  }
 
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-  if (saved && saved.role === "owner") {
+  if (saved && saved.verifiedRemote === true && Date.now() <= (saved.expiresAt || 0)) {
     unlockUI(saved);
-  } else if (saved && saved.phone && saved.code) {
-    if (!isLicenseValid(saved)) {
-      localStorage.removeItem(STORAGE_KEY);
-      renderLockBanner("انتهت صلاحية التفعيل السنوي (12 شهراً). جدّد عبر تطبيق جيب على 772507747.");
-    } else if (saved.verifiedRemote || !APPS_SCRIPT_URL) {
-      unlockUI(saved);
-    } else {
-      makeCode(saved.phone).then(expected => {
-        if (expected && saved.code === expected) unlockUI(saved);
-        else renderLockBanner();
-      });
-    }
+    revalidateSavedLicense();
+    setInterval(revalidateSavedLicense, 6 * 60 * 60 * 1000);
   } else {
+    localStorage.removeItem(STORAGE_KEY);
     renderLockBanner();
   }
 })();
