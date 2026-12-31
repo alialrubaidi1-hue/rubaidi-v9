@@ -2,8 +2,14 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0f3d5e" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>الربيدي ديلوكس للألمنيوم — v9</title>
   <style>
     :root {
@@ -21,7 +27,7 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 0 0 88px 0;
+      padding: 0 0 calc(118px + env(safe-area-inset-bottom)) 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--ink);
@@ -40,9 +46,9 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .logo {
-      width: 36px; height: 36px; border-radius: 10px;
+      width: 38px; height: 38px; border-radius: 10px;
       background: #fff; color: var(--navy); border: 2px solid var(--gold);
-      display: grid; place-items: center; font-weight: 900; font-size: 18px;
+      display: grid; place-items: center; flex-shrink: 0;
     }
     .brand h1 { margin: 0; font-size: 14.5px; line-height: 1.2; }
     .brand small { color: #d6e6f2; font-size: 11px; display: block; }
@@ -78,9 +84,12 @@
 
     .canvas-box {
       background: #f8fbff; border: 1.5px solid var(--line); border-radius: 12px;
-      padding: 6px; display: grid; place-items: center; gap: 4px;
+      padding: 8px 6px; display: grid; place-items: center; gap: 4px; overflow: hidden;
     }
-    svg#svg { width: 100%; max-width: 520px; height: auto; touch-action: manipulation; }
+    svg#svg {
+      width: 100%; max-width: 520px; height: auto;
+      display: block; touch-action: manipulation;
+    }
 
     .row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -129,18 +138,66 @@
     }
 
     .print-header { display: none; }
+    .pdf-exporting .no-print,
+    .pdf-exporting .bottom,
+    .pdf-exporting .presets,
+    .pdf-exporting .topbar { display: none !important; }
+    .pdf-exporting .print-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid #0f3d5e; padding-bottom: 8px; margin-bottom: 8px;
+    }
 
     .bottom {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #0f2940;
-      border-top: 2px solid var(--gold); display: grid; grid-template-columns: repeat(8, 1fr);
-      gap: 2px; padding: 6px 4px; z-index: 30;
+      position: fixed;
+      bottom: calc(8px + env(safe-area-inset-bottom));
+      left: 6px;
+      right: 6px;
+      transform: translateY(var(--dock-y, 0px));
+      touch-action: none;
+      background: #0f2940;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(15, 41, 64, 0.28);
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 2px;
+      padding: 14px 4px 6px;
+      z-index: 50;
     }
+    .dock-handle {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--ink);
+      border: 1.5px solid #0f2940;
+      border-radius: 999px;
+      padding: 1px 12px;
+      font-size: 10px;
+      font-weight: 900;
+      cursor: grab;
+      user-select: none;
+      line-height: 1.3;
+    }
+    .dock-handle:active { cursor: grabbing; }
     .tool {
       background: transparent; color: #e6eef5; border: none; border-radius: 9px;
       padding: 6px 2px; font: inherit; font-size: 10px; font-weight: 700;
       display: grid; justify-items: center; gap: 2px; cursor: pointer;
     }
     .tool.active { background: var(--gold); color: var(--ink); }
+
+    [class*="netlify-badge"],
+    [id*="netlify-badge"],
+    a[href*="netlify.com/?utm_campaign=badge"],
+    a[href*="netlify.com/?utm_campaign=footer_badge"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
     @media print {
       .no-print, .bottom, .presets, .topbar { display: none !important; }
       body { background: #fff; padding: 0; }
@@ -159,7 +216,13 @@
 <body>
 <div class="topbar">
   <div class="brand">
-    <div class="logo">ر</div>
+    <div class="logo" aria-label="شعار الربيدي ديلوكس">
+      <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="#0f3d5e" stroke-width="2.4">
+        <path d="M5 13L16 5l11 8v14H5V13z" />
+        <rect x="11" y="13" width="10" height="14" />
+        <line x1="16" y1="13" x2="16" y2="27" />
+      </svg>
+    </div>
     <div>
       <h1>الربيدي ديلوكس للألمنيوم — صنعاء</h1>
       <small>15 قالباً قابلاً للتعديل + حصر الأعمدة والهدر | <span dir="ltr">@Rubaidi.o</span></small>
@@ -168,7 +231,7 @@
   <div class="phone">772507747</div>
 </div>
 
-<div class="wrap">
+<div class="wrap" id="pdfWrap">
   <div class="print-header">
     <div>
       <strong style="font-size:16px;color:#0f3d5e;">الربيدي ديلوكس للألمنيوم — صنعاء</strong>
@@ -204,7 +267,7 @@
 
   <div class="card">
     <div class="canvas-box">
-      <svg id="svg" viewBox="0 0 420 310"></svg>
+      <svg id="svg" viewBox="0 0 420 336" preserveAspectRatio="xMidYMid meet"></svg>
     </div>
 
     <div class="sel-bar no-print">
@@ -282,13 +345,15 @@
   </div>
 
   <div class="actions no-print">
-    <button class="btn btn-navy" type="button" onclick="preparePrint()">طباعة / حفظ PDF</button>
+    <button class="btn btn-navy" type="button" id="pdfShareBtn" onclick="generateAndSharePDF()">مشاركة صورة التقرير</button>
+    <button class="btn btn-light" type="button" onclick="preparePrint()">طباعة / حفظ PDF</button>
     <button class="btn btn-gold" type="button" onclick="copyCutSummary()">نسخ ملخص القص</button>
     <button class="btn btn-green" type="button" onclick="shareWhatsAppSummary()">إرسال واتساب</button>
   </div>
 </div>
 
-<div class="bottom no-print">
+<div class="bottom no-print" id="bottomDock">
+  <button type="button" class="dock-handle" id="dockHandle" title="اسحب لرفع أو إنزال الشريط — نقرة مزدوجة لإعادته">⇅ اسحب</button>
   <button class="tool" onclick="undo()">↶<span>تراجع</span></button>
   <button class="tool" onclick="removeCell()">✕<span>إلغاء</span></button>
   <button class="tool" onclick="splitCell('v')">◫<span>عمودي</span></button>
@@ -300,6 +365,7 @@
 </div>
 
 <script>
+document.documentElement.dataset.host = location.hostname || '';
 const DED_TUBE = 3.75, DED_MUL = 3.5, DED_BEAD = 3.0, DED_FGW = 1.5, DED_FGH = 1.0, DED_SG = 9.0;
 const BAR_LEN_CM = 580, KERF_CM = 0.4, ARCH_BEND_EXTRA = 20;
 const TPL_KEY = 'alrubaidi_v9_templates_15';
@@ -473,7 +539,201 @@ function preparePrint() {
   try {
     window.print();
   } catch (_) {
-    alert('العارض الداخلي لا يدعم حفظ PDF مباشرة. افتح الملف في Chrome ثم اختر طباعة / حفظ PDF، أو استخدم زر إرسال واتساب.');
+    alert('العارض الداخلي لا يدعم حفظ PDF مباشرة. افتح الملف في Chrome ثم اختر طباعة / حفظ PDF، أو استخدم زر مشاركة صورة التقرير.');
+  }
+}
+
+function svgToDataUrl(svgEl) {
+  return new Promise((resolve) => {
+    try {
+      const cloneSvg = svgEl.cloneNode(true);
+      const rect = svgEl.getBoundingClientRect();
+      const viewBox = (svgEl.getAttribute('viewBox') || '0 0 420 336').split(/\s+/).map(Number);
+      const w = Math.max(120, Math.round(rect.width || viewBox[2] || 420));
+      const h = Math.max(96, Math.round(rect.height || viewBox[3] || 336));
+
+      cloneSvg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      cloneSvg.setAttribute('width', String(w));
+      cloneSvg.setAttribute('height', String(h));
+
+      const xml = new XMLSerializer().serializeToString(cloneSvg);
+      const svgBlob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = w * 2;
+        canvas.height = h * 2;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        resolve(canvas.toDataURL('image/png'));
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        resolve('');
+      };
+      img.src = url;
+    } catch (_) {
+      resolve('');
+    }
+  });
+}
+
+async function renderReportToCanvas() {
+  const client = (clientName.value || '').trim() || 'عميل';
+  const dateStr = new Date().toLocaleDateString('ar-YE');
+  const mainSvg = document.getElementById('svg');
+  const svgImgData = mainSvg ? await svgToDataUrl(mainSvg) : '';
+
+  const cutRows = Array.from(document.querySelectorAll('#cuts tbody tr')).map(tr =>
+    Array.from(tr.children).map(td => td.textContent.trim())
+  );
+  const glassRows = Array.from(document.querySelectorAll('#glass tbody tr')).map(tr =>
+    Array.from(tr.children).map(td => td.textContent.trim())
+  );
+  const bomRows = Array.from(document.querySelectorAll('#bomSection tbody tr')).map(tr =>
+    Array.from(tr.children).map(td => td.textContent.trim())
+  );
+
+  const canvas = document.createElement('canvas');
+  const W = 1240;
+  const lineH = 38;
+  const estRows = cutRows.length + glassRows.length + bomRows.length + 18;
+  const H = Math.max(1754, 460 + estRows * lineH);
+  canvas.width = W;
+  canvas.height = H;
+
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = '#0f3d5e';
+  ctx.fillRect(0, 0, W, 120);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 34px Tahoma, Arial, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('الربيدي ديلوكس للألمنيوم — صنعاء', W - 40, 56);
+  ctx.font = '22px Tahoma, Arial, sans-serif';
+  ctx.fillText(`العميل: ${client}   |   التاريخ: ${dateStr}`, W - 40, 96);
+  ctx.textAlign = 'left';
+  ctx.fillText('772507747  |  @Rubaidi.o', 40, 68);
+
+  let y = 160;
+
+  ctx.fillStyle = '#eef4fa';
+  ctx.fillRect(40, y, W - 80, 74);
+  ctx.strokeStyle = '#c6d6e6';
+  ctx.strokeRect(40, y, W - 80, 74);
+  ctx.fillStyle = '#0f2940';
+  ctx.font = 'bold 24px Tahoma, Arial, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText(`إجمالي الطيقان: ${totalWinSqm.textContent}   —   إجمالي الزجاج: ${totalGlassSqm.textContent}`, W - 60, y + 46);
+  y += 104;
+
+  if (svgImgData) {
+    await new Promise((res) => {
+      const img = new Image();
+      img.onload = () => {
+        const iw = 540, ih = 432;
+        const ix = (W - iw) / 2;
+        ctx.drawImage(img, ix, y, iw, ih);
+        y += ih + 28;
+        res();
+      };
+      img.onerror = () => res();
+      img.src = svgImgData;
+    });
+  }
+
+  const drawSection = (title, headers, rows) => {
+    ctx.fillStyle = '#0f3d5e';
+    ctx.font = 'bold 26px Tahoma, Arial, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(title, W - 40, y);
+    y += 14;
+
+    const cols = headers.length || 1;
+    const colW = (W - 80) / cols;
+
+    ctx.fillStyle = '#eef4fa';
+    ctx.fillRect(40, y, W - 80, 44);
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.strokeRect(40, y, W - 80, 44);
+    ctx.fillStyle = '#0f3d5e';
+    ctx.font = 'bold 20px Tahoma, Arial, sans-serif';
+    headers.forEach((h, i) => {
+      ctx.fillText(h, W - 52 - i * colW, y + 29);
+    });
+    y += 44;
+
+    ctx.font = '20px Tahoma, Arial, sans-serif';
+    rows.forEach((r) => {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(40, y, W - 80, 38);
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.strokeRect(40, y, W - 80, 38);
+      ctx.fillStyle = '#0f2940';
+      r.forEach((cell, i) => {
+        ctx.fillText(String(cell || ''), W - 52 - i * colW, y + 26);
+      });
+      y += 38;
+    });
+    y += 26;
+  };
+
+  drawSection('1. جدول قص الألمنيوم', ['القطعة', 'المقاس (سم)', 'العدد'], cutRows);
+  drawSection('2. جدول مقاسات الزجاج', ['الزجاج', 'العرض', 'الارتفاع', 'العدد'], glassRows);
+  drawSection('3. حصر الأعمدة والإكسسوارات والهدر', ['البند', 'الكمية'], bomRows);
+
+  return canvas;
+}
+
+async function generateAndSharePDF() {
+  const btn = document.getElementById('pdfShareBtn');
+  renderPrintHeader();
+  const originalText = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'جاري تجهيز التقرير...'; }
+
+  try {
+    const canvas = await renderReportToCanvas();
+    const rawName = (clientName.value || 'عميل').trim().replace(/[\\/:*?"<>|]+/g, '_');
+    const dateStr = new Date().toISOString().slice(0, 10);
+    const filename = `الربيدي_ديلوكس_${rawName || 'عميل'}_${dateStr}.png`;
+
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png', 0.95));
+    if (!blob || blob.size < 5000) {
+      alert('تعذر تجهيز صورة التقرير. جرّب زر "طباعة / حفظ PDF".');
+      return;
+    }
+
+    const file = new File([blob], filename, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      await navigator.share({
+        title: filename,
+        text: buildWhatsAppSummary(),
+        files: [file]
+      });
+      return;
+    }
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    alert('تم تنزيل صورة التقرير بنجاح. يمكنك إرسالها مباشرة في واتساب.');
+  } catch (err) {
+    console.error(err);
+    alert('حدث خطأ أثناء تجهيز التقرير: ' + (err?.message || 'غير معروف'));
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = originalText || 'مشاركة صورة التقرير'; }
   }
 }
 
@@ -710,8 +970,11 @@ function buildSvgMarkup(tree, W, H, A, vw, vh, pad, interactive = false) {
   const muls = [], leaves = [];
   layout(tree, DED_TUBE, DED_TUBE, iw, ih, muls, leaves);
 
-  const sc = Math.min((vw - pad * 2) / W, (vh - pad * 2) / H);
-  const dw = W * sc, dh = H * sc, ox = (vw - dw) / 2, oy = (vh - dh) / 2;
+  const padLeft = interactive ? pad + 10 : pad;
+  const padRight = interactive ? pad + 6 : pad;
+  const padBottom = interactive ? pad + 18 : pad;
+  const sc = Math.min((vw - padLeft - padRight) / W, (vh - pad - padBottom) / H);
+  const dw = W * sc, dh = H * sc, ox = padLeft + (vw - padLeft - padRight - dw) / 2, oy = pad + (vh - pad - padBottom - dh) / 2;
   const risePx = hasArch ? Math.max(8, rise * sc) : 0;
   const ay = oy + risePx, rx = dw / 2;
   const tubePx = Math.max(2.5, DED_TUBE * sc);
@@ -757,8 +1020,8 @@ function buildSvgMarkup(tree, W, H, A, vw, vh, pad, interactive = false) {
   }
 
   if (interactive) {
-    s += `<text x="${vw/2}" y="${oy + dh + 20}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f3d5e">${fmt(W)} سم</text>`;
-    s += `<text x="${ox - 16}" y="${vh/2}" text-anchor="middle" font-size="11" font-weight="800" fill="#0f3d5e" transform="rotate(-90 ${ox - 16} ${vh/2})">${hasArch ? 'جالس ' + fmt(A) : fmt(H)} سم</text>`;
+    s += `<text x="${ox + dw/2}" y="${oy + dh + 24}" text-anchor="middle" font-size="12" font-weight="800" fill="#0f3d5e">${fmt(W)} سم</text>`;
+    s += `<text x="${ox - 16}" y="${oy + dh/2}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f3d5e" transform="rotate(-90 ${ox - 16} ${oy + dh/2})">${hasArch ? 'جالس ' + fmt(A) : fmt(H)} سم</text>`;
   }
   return { svg: s, muls, leaves };
 }
@@ -928,7 +1191,7 @@ function renderTables() {
       addCut(cutMap, '2068', 'تيوب عرض', it.W, it.qty * 2);
       addCut(cutMap, '2068', 'تيوب ارتفاع', it.H, it.qty * 2);
     }
-    const res = buildSvgMarkup(it.root, it.W, it.H, it.A, 420, 310, 34, false);
+    const res = buildSvgMarkup(it.root, it.W, it.H, it.A, 420, 336, 26, false);
     totalMuls += res.muls.length * it.qty;
     res.muls.forEach((m) => addCut(cutMap, '2999', `قاطع ${m.dir === 'v' ? 'عمودي' : 'أفقي'}`, m.len, it.qty));
     res.leaves.forEach((l) => {
@@ -1039,7 +1302,7 @@ function render(opts = {}) {
   const W = Math.max(20, parseFloat(winW.value) || 100);
   const H = Math.max(20, parseFloat(winH.value) || 160);
   const A = parseFloat(archH.value) || 0;
-  const out = buildSvgMarkup(root, W, H, A, 420, 310, 34, true);
+  const out = buildSvgMarkup(root, W, H, A, 420, 336, 26, true);
   svg.innerHTML = out.svg;
 
   const sel = out.leaves.find((l) => l.n.id === selId) || out.leaves[0];
@@ -1058,6 +1321,58 @@ function render(opts = {}) {
   renderTables();
 }
 
+(function initDraggableDock() {
+  const dock = document.getElementById('bottomDock');
+  const handle = document.getElementById('dockHandle');
+  if (!dock || !handle) return;
+
+  const DOCK_KEY = 'alrubaidi_v9_dock_y';
+  const isNetlify = /netlify/i.test(location.hostname || '');
+  const defaultOffset = isNetlify ? -72 : 0;
+  const minOffset = -Math.round(window.innerHeight * 0.65);
+  const maxOffset = 24;
+
+  let currentY = defaultOffset;
+  try {
+    const saved = parseFloat(localStorage.getItem(DOCK_KEY));
+    if (Number.isFinite(saved)) currentY = Math.max(minOffset, Math.min(maxOffset, saved));
+  } catch (_) {}
+
+  const applyY = (y) => {
+    currentY = Math.max(minOffset, Math.min(maxOffset, y));
+    dock.style.setProperty('--dock-y', `${currentY}px`);
+  };
+  applyY(currentY);
+
+  let dragging = false, startY = 0, startOffset = 0;
+
+  handle.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    startY = e.clientY;
+    startOffset = currentY;
+    handle.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+
+  handle.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    applyY(startOffset + (e.clientY - startY));
+  });
+
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    try { localStorage.setItem(DOCK_KEY, String(currentY)); } catch (_) {}
+  };
+  handle.addEventListener('pointerup', endDrag);
+  handle.addEventListener('pointercancel', endDrag);
+
+  handle.addEventListener('dblclick', () => {
+    applyY(defaultOffset);
+    try { localStorage.setItem(DOCK_KEY, String(currentY)); } catch (_) {}
+  });
+})();
+
 loadTemplates();
 renderPresetsBar();
 if (!loadJob()) {
@@ -1069,7 +1384,9 @@ if (!loadJob()) {
 (function () {
   const STORAGE_KEY = "rubaidi_v9_license";
   const ADMIN_STORAGE_KEY = "rubaidi_v9_admin";
-  // غيّر القيمة التالية إلى نص سري طويل خاص بك قبل التسليم النهائي
+  const DEVICE_KEY = "rubaidi_v9_device_id";
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKW-tnjE8z0yLu8TyFbIzWqp62k5sq2MkqgiTirxYbqDkvNr-k9T3Xi3GlkLvAodwf/exec";
+
   const SECRET_SALT = "RUBAIDI_SANAA_772507747_SALT_2026_CHANGE_ME";
   const ADMIN_TOKEN = "RUBAIDI_MASTER_772507747";
   const YEAR_MS = 365 * 24 * 60 * 60 * 1000;
@@ -1079,6 +1396,15 @@ if (!loadJob()) {
     if (digits.startsWith("00967")) digits = digits.slice(5);
     else if (digits.startsWith("967") && digits.length > 9) digits = digits.slice(3);
     return digits;
+  }
+
+  function getDeviceId() {
+    let id = localStorage.getItem(DEVICE_KEY);
+    if (!id) {
+      id = "DEV-" + (window.crypto?.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2, 12));
+      localStorage.setItem(DEVICE_KEY, id);
+    }
+    return id;
   }
 
   async function makeCode(phone) {
@@ -1091,6 +1417,31 @@ if (!loadJob()) {
       .join("")
       .toUpperCase();
     return "RB-" + hex.slice(0, 4) + "-" + hex.slice(4, 8);
+  }
+
+  async function verifyRemote(phone, code) {
+    if (!APPS_SCRIPT_URL) return { mode: "local_only" };
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          action: "verify",
+          phone: normalizePhone(phone),
+          code: code.trim().toUpperCase(),
+          deviceId: getDeviceId()
+        })
+      });
+      const data = await res.json();
+      return { mode: "remote", ...data };
+    } catch (_) {
+      return { mode: "offline" };
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   function isLicenseValid(info) {
@@ -1128,7 +1479,10 @@ if (!loadJob()) {
     if (info && info.role === "owner") {
       badge.innerHTML = `
         <span>الوضع: <b>مالك النظام (مفتوح)</b></span>
-        <button type="button" onclick="window.rubaidiResetLicense()" style="border:1px solid #cbd5e1;background:#fff;color:#0f2940;border-radius:7px;padding:3px 8px;font-size:11px;font-weight:800;cursor:pointer;">اختبار قفل الفنيين</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" onclick="window.rubaidiResetLicense()" style="border:1px solid #cbd5e1;background:#fff;color:#0f2940;border-radius:7px;padding:3px 8px;font-size:11px;font-weight:800;cursor:pointer;">اختبار قفل الفنيين</button>
+          <button type="button" onclick="window.rubaidiLogoutOwner()" style="border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;border-radius:7px;padding:3px 8px;font-size:11px;font-weight:800;cursor:pointer;">خروج للمالك</button>
+        </div>
       `;
       return;
     }
@@ -1164,8 +1518,14 @@ if (!loadJob()) {
     renderLockBanner("تم مسح الترخيص لاختبار شاشة الفنيين.");
   }
 
+  function logoutOwner() {
+    resetLicenseForTesting();
+    history.replaceState({}, "", window.location.pathname);
+  }
+
   window.rubaidiGenCode = makeCode;
   window.rubaidiResetLicense = resetLicenseForTesting;
+  window.rubaidiLogoutOwner = logoutOwner;
 
   const params = new URLSearchParams(window.location.search);
   if (params.get("rubaidi_admin") === ADMIN_TOKEN) {
@@ -1183,7 +1543,7 @@ if (!loadJob()) {
     const box = document.createElement("div");
     box.id = "rubaidi-lock-banner";
     box.style.cssText =
-      "position:fixed;inset:0;z-index:999999;background:rgba(10,20,30,.95);color:#fff;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Tahoma,sans-serif;direction:rtl;";
+      "position:fixed;inset:0;z-index:999999;background:rgba(10,20,30,.95);color:#fff;display:flex;align-items:center;justify-content:center;padding:16px 16px 84px;font-family:Tahoma,sans-serif;direction:rtl;";
     box.innerHTML = `
       <div style="background:#ffffff;color:#111;width:100%;max-width:390px;border-radius:14px;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,.4)">
         <div style="font-size:12px;color:#0f4c81;font-weight:bold;margin-bottom:4px">الربيدي ديلوكس للألمنيوم — صنعاء</div>
@@ -1200,7 +1560,8 @@ if (!loadJob()) {
     `;
     document.body.appendChild(box);
 
-    document.getElementById("lic-btn").onclick = async () => {
+    const btn = document.getElementById("lic-btn");
+    btn.onclick = async () => {
       const phone = normalizePhone(document.getElementById("lic-phone").value);
       const code = document.getElementById("lic-code").value.trim().toUpperCase();
       const msg = document.getElementById("lic-msg");
@@ -1209,12 +1570,42 @@ if (!loadJob()) {
         msg.textContent = "أدخل رقم جوال صحيحاً (7 أرقام على الأقل).";
         return;
       }
-      const expected = await makeCode(phone);
-      if (expected && code === expected) {
-        const now = Date.now();
-        unlockUI({ phone, code, at: now, expiresAt: now + YEAR_MS });
-      } else {
-        msg.textContent = "الكود غير مطابق لرقم الجوال. تأكد من الرقم أو تواصل مع 772507747.";
+
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "جاري التحقق...";
+
+      try {
+        const remote = await verifyRemote(phone, code);
+        if (remote.mode === "remote") {
+          if (!remote.valid) {
+            const mapErr = {
+              device_mismatch: "هذا الكود مرتبط بجهاز آخر. تواصل مع 772507747 لإعادة الربط.",
+              revoked: "تم إيقاف هذا الكود من الإدارة.",
+              expired: "انتهت صلاحية هذا الكود.",
+              not_found: "الكود أو الرقم غير مسجل."
+            };
+            msg.textContent = remote.message || mapErr[remote.reason] || "تعذر التحقق من الكود.";
+            return;
+          }
+          const expRaw = remote.expires_at || remote.expiry_date || "";
+          const expTs = expRaw ? new Date(String(expRaw).slice(0, 10) + "T23:59:59").getTime() : (Date.now() + YEAR_MS);
+          unlockUI({ phone, code, at: Date.now(), expiresAt: Number.isFinite(expTs) ? expTs : (Date.now() + YEAR_MS), verifiedRemote: true });
+          return;
+        }
+
+        const expected = await makeCode(phone);
+        if (expected && code === expected) {
+          const now = Date.now();
+          unlockUI({ phone, code, at: now, expiresAt: now + YEAR_MS, verifiedRemote: false });
+        } else {
+          msg.textContent = remote.mode === "offline"
+            ? "تعذر الاتصال بالخادم (أو انتهت المهلة). تأكد من الإنترنت أو الكود."
+            : "الكود غير مطابق لرقم الجوال. تأكد من الرقم أو تواصل مع 772507747.";
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevText;
       }
     };
   }
@@ -1233,6 +1624,8 @@ if (!loadJob()) {
     if (!isLicenseValid(saved)) {
       localStorage.removeItem(STORAGE_KEY);
       renderLockBanner("انتهت صلاحية التفعيل السنوي (12 شهراً). جدّد عبر تطبيق جيب على 772507747.");
+    } else if (saved.verifiedRemote || !APPS_SCRIPT_URL) {
+      unlockUI(saved);
     } else {
       makeCode(saved.phone).then(expected => {
         if (expected && saved.code === expected) unlockUI(saved);
@@ -1243,6 +1636,14 @@ if (!loadJob()) {
     renderLockBanner();
   }
 })();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
